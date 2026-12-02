@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Days Sober</title>
+<meta name="theme-color" content="#071a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sober">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<style>
+/* VOICE: calm, native, quiet. Feels like an iPhone app, not a web page.
+   IDEA: liquid glass over a living aurora, like iOS widgets on a lock screen.
+   PICTURE: one huge glass dial on the Today tab, nothing else competing.
+   COLOUR and TYPE: aurora of mint, aqua and blue on deep ink; coral only for cravings. System font (SF on iPhone).
+   LAYOUT: four tabs in a floating glass tab bar; each tab fits one screen. */
+:root{color-scheme:dark;--ink:#fff;--mute:rgba(255,255,255,.62);--edge:rgba(255,255,255,.22);--g:#8ff5cf;--g2:#6fd3ff;--c:#ff8a6b;--tab:84px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:#071a22;overflow:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(170deg,#0b2b35,#061219 70%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(50px)}
+.bg i:nth-child(1){width:75vmax;height:75vmax;left:-30vmax;top:-30vmax;background:radial-gradient(circle,#1fbf93,transparent 65%)}
+.bg i:nth-child(2){width:70vmax;height:70vmax;right:-35vmax;top:10vh;background:radial-gradient(circle,#2178d6,transparent 65%)}
+.bg i:nth-child(3){width:60vmax;height:60vmax;left:-10vmax;bottom:-35vmax;background:radial-gradient(circle,#15a3b8,transparent 65%)}
+@media(prefers-reduced-motion:no-preference){.bg i{animation:drift 20s ease-in-out infinite alternate}.bg i:nth-child(2){animation-duration:26s}.bg i:nth-child(3){animation-duration:32s}}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid var(--edge);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.28)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(25,60,70,.92)}}
+main{position:fixed;inset:0;padding:calc(14px + env(safe-area-inset-top)) 18px calc(var(--tab) + 18px + env(safe-area-inset-bottom))}
+.pane{display:none;height:100%;max-width:520px;margin:0 auto;flex-direction:column}
+.pane.on{display:flex}
+@media(prefers-reduced-motion:no-preference){.pane.on{animation:in .25s ease}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 2px 12px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.scroll{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+/* Today */
+.today{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.dial{position:relative;width:min(74vw,44dvh,340px);aspect-ratio:1;border-radius:50%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 12px rgba(143,245,207,.55))}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big{font-size:clamp(72px,24vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.unit{color:var(--mute);font-weight:600;font-size:16px}
+.clock{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute);margin-top:6px}
+.next{font-size:14px;color:var(--mute);text-align:center;margin:0}
+.why{font-size:15px;text-align:center;padding:10px 16px;border-radius:18px;max-width:100%;margin:0;max-height:4.5em;overflow:hidden}
+.why:empty{display:none}
+button{font:600 16px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;min-height:48px;border-radius:16px;color:var(--ink);padding:10px 16px;cursor:pointer;background:rgba(255,255,255,.14);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.crave{width:100%;max-width:520px;min-height:58px;border-radius:22px;font-size:17px;background:linear-gradient(135deg,rgba(255,138,107,.85),rgba(255,95,130,.65));border-color:rgba(255,200,185,.6);box-shadow:0 10px 30px rgba(255,110,90,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.primary{background:linear-gradient(135deg,rgba(143,245,207,.6),rgba(111,211,255,.45));border-color:rgba(200,255,235,.6)}
+/* Progress */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border-radius:22px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin:18px 4px 8px}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m{border-radius:18px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mute);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.m b{display:block;font-size:17px;color:var(--ink)}
+.m.done{background:linear-gradient(135deg,rgba(143,245,207,.45),rgba(111,211,255,.3));border-color:rgba(200,255,235,.55);color:#e9fff6;box-shadow:0 0 18px rgba(143,245,207,.25)}
+.m.nx{border-color:var(--g)}
+.note{border-radius:20px;padding:12px 14px;margin-top:12px;font-size:14px}
+/* History */
+.seg{display:flex;padding:4px;border-radius:14px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:38px;border-radius:11px;background:none;border:0;font-size:14px;color:var(--mute);-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg button.on{background:rgba(255,255,255,.22);color:var(--ink)}
+.list{border-radius:22px;padding:4px 14px}
+.list ul{list-style:none;margin:0;padding:0;font-size:15px}
+.list li{padding:12px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:10px}
+.list li:first-child{border-top:0}
+.list em{color:var(--mute);font-style:normal;font-size:13px;white-space:nowrap}
+.empty{color:var(--mute);justify-content:center!important;text-align:center}
+/* Settings */
+.form{border-radius:22px;padding:6px 14px 14px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px;color:var(--mute)}
+input,textarea{width:100%;font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif;padding:11px 12px;border-radius:13px;border:1px solid var(--edge);background:rgba(0,0,0,.2);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.38)}
+textarea{min-height:60px;resize:none}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.msg{font-size:13px;color:var(--g);min-height:18px;margin:6px 0 0}
+/* Tab bar */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),420px);height:var(--tab);border-radius:30px;display:flex;padding:6px;z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;background:none;border:0;border-radius:24px;color:var(--mute);-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;min-height:0}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ink);background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+/* Sheets */
+.sheet{position:fixed;inset:0;background:rgba(0,8,12,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:560px;max-height:94dvh;overflow:auto;border-radius:32px 32px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(160deg,rgba(60,100,110,.6),rgba(10,30,38,.85))}
+.panel h2{font-size:22px;margin:0 0 6px}
+.timer{font-size:64px;font-weight:700;text-align:center;color:var(--c);font-variant-numeric:tabular-nums;margin:6px 0;text-shadow:0 0 28px rgba(255,138,107,.55);letter-spacing:-.03em}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.tips span{border-radius:16px;padding:10px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.chips{display:flex;gap:8px}.chips button{flex:1;min-height:44px;padding:0}
+.chips button.on{background:rgba(255,138,107,.75);border-color:rgba(255,200,185,.7)}
+@media(prefers-reduced-motion:no-preference){#arc{transition:stroke-dashoffset .8s ease}}
+@media(max-height:640px){.big{font-size:64px}.hd{margin-bottom:6px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<main>
+  <section class="pane on" id="p-today">
+    <div class="hd"><h1>Today</h1><p class="sub" id="since"></p></div>
+    <div class="today">
+      <div class="dial glass">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5cf"/><stop offset="1" stop-color="#6fd3ff"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+        <div class="mid"><div class="big" id="days">0</div><div class="unit" id="dlabel">days sober</div><div class="clock" id="clock">0h 00m 00s</div></div>
+      </div>
+      <p class="next" id="next"></p>
+      <p class="why glass" id="whyShow"></p>
+    </div>
+    <button class="crave" id="craveBtn">I'm craving a drink</button>
+  </section>
+
+  <section class="pane" id="p-progress">
+    <div class="hd"><h1>Progress</h1></div>
+    <div class="scroll">
+      <div class="stats">
+        <div class="stat glass"><b id="sMoney">R0</b><span>money not spent</span></div>
+        <div class="stat glass"><b id="sDrinks">0</b><span>drinks skipped</span></div>
+        <div class="stat glass"><b id="sUrges">0</b><span>cravings beaten</span></div>
+        <div class="stat glass"><b id="sBest">0d</b><span>longest streak</span></div>
+      </div>
+      <p class="sec">Milestones</p>
+      <div class="ms" id="ms"></div>
+      <p class="note glass" id="msNote"></p>
+    </div>
+  </section>
+
+  <section class="pane" id="p-history">
+    <div class="hd"><h1>History</h1></div>
+    <div class="seg glass"><button class="on" data-h="urges">Cravings</button><button data-h="streaks">Past streaks</button></div>
+    <div class="scroll"><div class="list glass"><ul id="hist"></ul></div></div>
+  </section>
+
+  <section class="pane" id="p-settings">
+    <div class="hd"><h1>Settings</h1></div>
+    <div class="scroll">
+      <div class="form glass">
+        <label for="fStart">Last drink</label>
+        <input type="datetime-local" id="fStart">
+        <div class="row">
+          <div><label for="fSpend">Spend per week (R)</label><input type="number" inputmode="decimal" id="fSpend" min="0"></div>
+          <div><label for="fDrinks">Drinks per week</label><input type="number" inputmode="numeric" id="fDrinks" min="0"></div>
+        </div>
+        <label for="fWhy">Why you're stopping</label>
+        <textarea id="fWhy" placeholder="Something to read when it gets hard"></textarea>
+        <div class="row" style="margin-top:12px"><button class="primary" id="saveBtn">Save</button><button id="slipBtn">I had a drink</button></div>
+      </div>
+      <p class="sec">Backup</p>
+      <div class="form glass">
+        <div class="row" style="margin-top:8px"><button id="copyBtn">Copy backup code</button><button id="restoreBtn">Restore</button></div>
+        <textarea id="code" placeholder="Paste a backup code here, then tap Restore" style="margin-top:10px;font-size:13px"></textarea>
+        <p class="msg" id="msg"></p>
+      </div>
+      <p class="note glass">Stopping after heavy drinking can cause withdrawal. If you get shaking, sweating, a racing heart, confusion or see things that aren't there, see a doctor.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="glass" id="nav">
+  <button class="on" data-t="today" aria-label="Today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>Today</button>
+  <button data-t="progress" aria-label="Progress"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Progress</button>
+  <button data-t="history" aria-label="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</button>
+  <button data-t="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+</nav>
+
+<div class="sheet" id="craveSheet"><div class="panel glass">
+  <h2>Ride it out</h2>
+  <p class="sub">Cravings rise, peak and pass, usually within 15 to 30 minutes. Just get through this wave.</p>
+  <div class="timer" id="timer">15:00</div>
+  <p class="why glass" id="whyCrave" style="margin:0 auto 4px"></p>
+  <div class="tips"><span>Big glass of water</span><span>Eat something</span><span>Leave the room</span><span>Text someone</span></div>
+  <label>How strong is it?</label>
+  <div class="chips" id="chips"></div>
+  <label for="cNote">What set it off? (optional)</label>
+  <input id="cNote" placeholder="e.g. after shift, mates were drinking">
+  <div class="row" style="margin-top:14px"><button class="primary" id="beatBtn">I got through it</button><button id="closeCrave">Close</button></div>
+</div></div>
+
+<div class="sheet" id="slipSheet"><div class="panel glass">
+  <h2>That's okay. Start again.</h2>
+  <p class="sub" style="margin-bottom:16px">One drink doesn't erase the days you did. This streak gets saved to History and the counter restarts from now.</p>
+  <div class="row"><button class="primary" id="slipYes">Restart from now</button><button id="slipNo">Cancel</button></div>
+</div></div>
+
+<script>
+{
+const KEY='sober-tracker-v1';
+const MS=[[1,'1','day','The first day is often the hardest one.'],[3,'3','days','If withdrawal shows up, it usually peaks around now and then eases.'],[7,'1','week','Sleep often starts to settle around a week in.'],[14,'2','weeks','Many people notice clearer mornings and more energy.'],[30,'30','days','A month. The habit loop is really changing now.'],[60,'60','days','Two months of choosing this again and again.'],[90,'90','days','Three months. A big one in recovery.'],[180,'6','months','Half a year.'],[365,'1','year','A full year sober.']];
+const DAY=864e5;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={start:Date.now(),spend:0,drinks:0,why:'',streaks:[],urges:[],updated:0};
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.start)S=Object.assign(S,l)}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+let ref=null,hTab='urges';
+
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(ref)ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{});
+}
+const fmtDate=t=>new Date(t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5);return d?d+'d '+h+'h':h+'h '+Math.floor(ms%36e5/6e4)+'m'};
+const rand=n=>'R'+Math.round(n).toLocaleString('en-ZA');
+
+function tick(){
+  const el=Math.max(0,Date.now()-S.start),d=Math.floor(el/DAY);
+  $('days').textContent=d;$('dlabel').textContent=d===1?'day sober':'days sober';
+  const h=Math.floor(el%DAY/36e5),m=Math.floor(el%36e5/6e4),s=Math.floor(el%6e4/1e3);
+  $('clock').textContent=h+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
+  const nx=MS.find(x=>x[0]*DAY>el),pv=[...MS].reverse().find(x=>x[0]*DAY<=el);
+  const lo=pv?pv[0]*DAY:0,hi=nx?nx[0]*DAY:365*DAY,p=nx?(el-lo)/(hi-lo):1;
+  $('arc').setAttribute('stroke-dashoffset',String(100-Math.min(1,p)*100));
+  $('next').textContent=nx?'Next milestone: '+nx[1]+' '+nx[2]+' in '+dur(hi-el):'Past a full year. Incredible.';
+  const wk=el/(7*DAY);
+  $('sMoney').textContent=rand(wk*(+S.spend||0));
+  $('sDrinks').textContent=Math.floor(wk*(+S.drinks||0));
+}
+function renderHist(){
+  const items=hTab==='urges'
+    ?S.urges.slice().reverse().slice(0,50).map(u=>`<li><span>${u.beat?'Beat it':'Logged'}${u.lvl?' · '+esc(u.lvl)+'/5':''}${u.note?'<br><em>'+esc(u.note)+'</em>':''}</span><em>${esc(fmtDate(u.t))}</em></li>`)
+    :S.streaks.slice().reverse().map(s=>`<li><span>${esc(dur(s.end-s.start))}</span><em>${esc(fmtDate(s.start))} to ${esc(fmtDate(s.end))}</em></li>`);
+  $('hist').innerHTML=items.length?items.join(''):`<li class="empty">${hTab==='urges'?'No cravings logged yet.':'No past streaks. Keep it that way.'}</li>`;
+}
+function render(){
+  $('since').textContent='since '+fmtDate(S.start);
+  $('whyShow').textContent=S.why||'';$('whyCrave').textContent=S.why||'';
+  const el=Date.now()-S.start,nx=MS.find(x=>x[0]*DAY>el),pv=[...MS].reverse().find(x=>x[0]*DAY<=el);
+  $('ms').innerHTML=MS.map(x=>`<div class="m${el>=x[0]*DAY?' done':''}${nx===x?' nx':''}"><b>${x[1]}</b>${x[2]}</div>`).join('');
+  $('msNote').textContent=(pv||nx)[3];
+  $('sUrges').textContent=S.urges.filter(u=>u.beat).length;
+  $('sBest').textContent=Math.floor(Math.max(el,...S.streaks.map(s=>s.end-s.start))/DAY)+'d';
+  renderHist();
+  const loc=new Date(S.start-new Date(S.start).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  $('fStart').value=loc;$('fSpend').value=S.spend||'';$('fDrinks').value=S.drinks||'';$('fWhy').value=S.why||'';
+  tick();
+}
+
+function go(t){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  try{localStorage.setItem(KEY+'-tab',t)}catch(e){}
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hTab=b.dataset.h;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderHist()});
+
+$('saveBtn').addEventListener('click',()=>{
+  const t=new Date($('fStart').value).getTime();
+  if(!isNaN(t)&&t<=Date.now())S.start=t;
+  S.spend=Math.max(0,+$('fSpend').value||0);S.drinks=Math.max(0,+$('fDrinks').value||0);S.why=$('fWhy').value.trim();
+  save();render();$('saveBtn').textContent='Saved';setTimeout(()=>$('saveBtn').textContent='Save',1500);
+});
+
+let lvl=0,tId=null,tEnd=0;
+$('chips').innerHTML=[1,2,3,4,5].map(n=>`<button data-l="${n}">${n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;[...$('chips').children].forEach(c=>c.classList.toggle('on',c===b))});
+function runTimer(){const r=Math.max(0,tEnd-Date.now());$('timer').textContent=Math.floor(r/6e4)+':'+String(Math.floor(r%6e4/1e3)).padStart(2,'0');if(!r){$('timer').textContent='Done';clearInterval(tId)}}
+$('craveBtn').addEventListener('click',()=>{lvl=0;$('cNote').value='';[...$('chips').children].forEach(c=>c.classList.remove('on'));tEnd=Date.now()+15*6e4;clearInterval(tId);tId=setInterval(runTimer,1000);runTimer();$('craveSheet').classList.add('on')});
+function closeCrave(beat){clearInterval(tId);if(beat||lvl||$('cNote').value.trim()){S.urges.push({t:Date.now(),lvl,note:$('cNote').value.trim().slice(0,140),beat:!!beat});save();render()}$('craveSheet').classList.remove('on')}
+$('beatBtn').addEventListener('click',()=>closeCrave(true));
+$('closeCrave').addEventListener('click',()=>closeCrave(false));
+
+$('slipBtn').addEventListener('click',()=>$('slipSheet').classList.add('on'));
+$('slipNo').addEventListener('click',()=>$('slipSheet').classList.remove('on'));
+$('slipYes').addEventListener('click',()=>{const n=Date.now();if(n-S.start>6e4)S.streaks.push({start:S.start,end:n});S.start=n;save();render();$('slipSheet').classList.remove('on');go('today')});
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){if(s.id==='craveSheet')closeCrave(false);else s.classList.remove('on')}}));
+
+const msg=t=>{$('msg').textContent=t;setTimeout(()=>{$('msg').textContent=''},4000)};
+$('copyBtn').addEventListener('click',async()=>{
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  $('code').value=code;
+  try{await navigator.clipboard.writeText(code);msg('Copied. Paste it into your Notes.')}catch(e){$('code').select();msg('Code is in the box. Select it and copy.')}
+});
+$('restoreBtn').addEventListener('click',()=>{
+  try{const v=JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));if(!v||typeof v.start!=='number')throw 0;
+    S={start:v.start,spend:+v.spend||0,drinks:+v.drinks||0,why:String(v.why||''),streaks:Array.isArray(v.streaks)?v.streaks:[],urges:Array.isArray(v.urges)?v.urges:[],updated:0};
+    save();render();$('code').value='';msg('Restored.')}catch(e){msg("That code didn't work. Check you copied all of it.")}
+});
+
+render();
+try{const t=localStorage.getItem(KEY+'-tab');if(t&&$('p-'+t))go(t)}catch(e){}
+setInterval(tick,1000);
+setInterval(render,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const r=db.collection('data/users/'+id).doc('tracker');
+    const snap=await r.get();
+    const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
+    ref=r;
+    if(v&&v.start&&(v.updated||0)>(S.updated||0)){S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+    else if(S.updated)save();
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
