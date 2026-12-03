@@ -90,7 +90,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .ic svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Coins */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 8px;padding-top:6px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 8px}
+.grid .coin{flex:0 0 calc((100% - 16px) / 3)}
+.gsec{margin:28px 0 16px;text-align:center;font:700 15px/1.2 var(--serif);letter-spacing:.03em}
+.gsec span{display:block;margin-top:3px;font:500 12px var(--sans);letter-spacing:0;color:var(--mute)}
+#grid .gsec:first-child{margin-top:2px}
 .coin{display:block;overflow:visible;background:none;padding:0;text-align:center;color:inherit;font-weight:400}
 .cw{position:relative;display:block;width:min(100%,88px);aspect-ratio:1;margin:0 auto 11px}
 .cw img{position:relative;z-index:1;display:block;width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
@@ -194,8 +198,8 @@ nav button.on svg{filter:drop-shadow(0 0 6px var(--ac))}
 .card h2{font:700 20px/1.2 var(--serif);margin:0 0 8px}
 .card p{margin:0;color:var(--mute);font-size:14px}
 .go.danger{background:#ff6961;color:#1a0605}
-.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,-110px);max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;background:rgba(20,22,27,.95);border:1px solid var(--line);box-shadow:0 12px 30px -12px rgba(0,0,0,.8);font-size:13px;font-weight:600;text-align:center;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:40;width:max-content;max-width:calc(100vw - 32px);transform:translate(-50%,calc(-100% - 90px));opacity:0;visibility:hidden;padding:10px 16px;border-radius:999px;background:rgba(20,22,27,.95);border:1px solid var(--line);box-shadow:0 12px 30px -12px rgba(0,0,0,.8);font-size:13px;font-weight:600;text-align:center;transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .25s,visibility 0s linear .35s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .2s}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-height:720px){.timer b{font-size:32px}.timer i{font-size:15px}.dock{padding:12px 14px}.prog{margin-top:10px}.dstats{margin-top:10px;padding-top:10px}.dstats b{font-size:19px}.crave{margin-top:12px;min-height:44px}}
@@ -233,7 +237,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px var(--ac))}
   <section class="pane" id="p-coins">
     <header class="ph"><h1>Coins</h1><p id="earnedL"></p></header>
     <div class="scroll">
-      <div class="grid" id="grid"></div>
+      <div id="grid"></div>
       <div class="money frame"><span>Money not spent</span><b id="sMoney">R0</b><p id="sMoneySub"></p></div>
       <div class="rows">
         <div class="row"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><span>Hours sober</span><b id="sHours">0</b></div>
@@ -311,20 +315,33 @@ const KEY='sober-tracker-v1',DAY=864e5,TS=768,SERIF='"Cinzel",Georgia,serif';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MS=[1,3,7,14,30,60,90,180,365];
-const MSN=['1 day','3 days','1 week','2 weeks','30 days','60 days','90 days','6 months','1 year'];
+const MS=[1,2,3,5,7,10,14,21,30,45,60,90,120,180,270,365,545,730,1095,1826,3652];
+const MSN=['1 day','2 days','3 days','5 days','1 week','10 days','2 weeks','3 weeks','30 days','45 days','60 days','90 days','4 months','6 months','9 months','1 year','18 months','2 years','3 years','5 years','10 years'];
+const SECS=[['First month',0,9],['First year',9,16],['Beyond',16,21]];
 // T[0] is the starter coin, T[1..9] are earned at each milestone
 const T=[
 {n:'Iron',field:'#5a5e64',relief:'#a3a9b0',edge:'#666a70',rf:.42,rr:.72,bg1:'#07090b',bg2:'#1c242b',beam:'#d3e2f2',ac:'#c6d3e0'},
 {n:'Steel',field:'#aab4be',relief:'#f0f4f8',edge:'#9ba5af',rf:.24,rr:.56,bg1:'#040b13',bg2:'#13324c',beam:'#a9dcff',ac:'#8fd0ff'},
+{n:'Copper',field:'#c46c4c',relief:'#ffcbb0',edge:'#ad5d40',rf:.2,rr:.55,bg1:'#100404',bg2:'#4a1712',beam:'#ffad96',ac:'#ff9682'},
 {n:'Bronze',field:'#9b5b30',relief:'#e3a76e',edge:'#875029',rf:.26,rr:.56,bg1:'#0e0603',bg2:'#3d1b0a',beam:'#ffc597',ac:'#ffb27a'},
+{n:'Turquoise',field:'#1f9aa3',relief:'#dcfffd',edge:'#19818a',rf:.16,rr:.5,bg1:'#020c0e',bg2:'#0a3a40',beam:'#a0f6ff',ac:'#7fe9f2'},
 {n:'Silver',field:'#cfd4dc',relief:'#ffffff',edge:'#bdc3cc',rf:.2,rr:.5,bg1:'#070912',bg2:'#242d4d',beam:'#e9eeff',ac:'#d2dcff'},
+{n:'Jade',field:'#2e8c66',relief:'#dcffe9',edge:'#287a59',rf:.18,rr:.5,bg1:'#020f09',bg2:'#0d3b28',beam:'#a3ffd3',ac:'#7cefbd'},
 {n:'Gold',field:'#d8a73c',relief:'#ffe49d',edge:'#c4922c',rf:.13,rr:.5,bg1:'#0b0802',bg2:'#352707',beam:'#ffdd80',ac:'#ffd46a'},
+{n:'Amethyst',field:'#7b4cc4',relief:'#efe0ff',edge:'#683fae',rf:.16,rr:.5,bg1:'#07040f',bg2:'#2b1552',beam:'#d9bcff',ac:'#c4a0ff'},
 {n:'Rose gold',field:'#cb8c7b',relief:'#fad4c8',edge:'#b87a69',rf:.17,rr:.5,bg1:'#0e0508',bg2:'#3f1526',beam:'#ffc8d4',ac:'#ffb4c6'},
+{n:'Sunset',grad:['#ff9a44','#f2556f','#b14bd6'],field:'#e0607a',relief:'#fff1e6',edge:'#c45a4a',rf:.14,rr:.45,bg1:'#110407',bg2:'#47142a',beam:'#ffb79a',ac:'#ffa08a'},
 {n:'Holo',field:'holo',relief:'#ffffff',edge:'#cacce2',rf:.11,rr:.45,bg1:'#05060f',bg2:'#1d1344',beam:'#d0c0ff',ac:'#a3e7ff'},
 {n:'Obsidian',field:'#141417',relief:'#e8b84f',edge:'#202025',rf:.09,rr:.45,bg1:'#040404',bg2:'#251c07',beam:'#ffd16b',ac:'#ffcf66'},
+{n:'Emerald',field:'#0f7a50',relief:'#ebc65d',edge:'#0d6845',rf:.12,rr:.45,bg1:'#020d07',bg2:'#0b3c25',beam:'#90ffc6',ac:'#6fe7ad'},
 {n:'Titanium',field:'anod',relief:'#eef1ff',edge:'#5560a8',rf:.15,rr:.5,bg1:'#04081a',bg2:'#13275e',beam:'#a6baff',ac:'#b0bfff'},
-{n:'Diamond',field:'#e3f7ff',relief:'#ffffff',edge:'#d0effb',rf:.22,rr:.45,bg1:'#03101a',bg2:'#103d56',beam:'#d8fbff',ac:'#c6f6ff'}
+{n:'Sapphire',field:'#173f9f',relief:'#f3f6ff',edge:'#133584',rf:.12,rr:.45,bg1:'#02061a',bg2:'#0c2566',beam:'#92b2ff',ac:'#8dabff'},
+{n:'Diamond',field:'#e3f7ff',relief:'#ffffff',edge:'#d0effb',rf:.22,rr:.45,bg1:'#03101a',bg2:'#103d56',beam:'#d8fbff',ac:'#c6f6ff'},
+{n:'Ruby',field:'#a5142f',relief:'#ffd9a3',edge:'#8e1128',rf:.12,rr:.45,bg1:'#120205',bg2:'#4b0b19',beam:'#ffa0ad',ac:'#ff8496'},
+{n:'Platinum',field:'#e6e8ec',relief:'#ffffff',edge:'#d3d7dc',rf:.16,rr:.42,bg1:'#08090c',bg2:'#2c313b',beam:'#f5f8ff',ac:'#e9eef8'},
+{n:'Meteorite',grad:['#5a524c','#2b2623','#4a433e'],field:'#3e3834',relief:'#ecd6aa',edge:'#3a3431',rf:.3,rr:.5,bg1:'#070605',bg2:'#2b231d',beam:'#f6dbab',ac:'#eac892'},
+{n:'Aurora',grad:['#1ed4a6','#4f7bff','#b74bff'],field:'#4f7bff',relief:'#ffffff',edge:'#4a66cc',rf:.12,rr:.42,bg1:'#02070d',bg2:'#0d2f3c',beam:'#a2ffe2',ac:'#8ff1da'},
+{n:'Celestial',field:'#0c1546',relief:'#ffd86e',edge:'#1b2666',rf:.1,rr:.42,stars:1,bg1:'#020313',bg2:'#141c56',beam:'#ffe8a6',ac:'#ffd97a'}
 ];
 const FIRST=Date.parse('2026-12-01T19:00:00+02:00');
 let S={start:FIRST,spendM:2750,spend:0,drinks:0,why:'',streaks:[],urges:[],updated:0};
@@ -351,6 +368,7 @@ function fieldStyle(x,t,cx,cy,R){
   if(t.field==='holo'){let g=null;try{if(x.createConicGradient)g=x.createConicGradient(-1.2,cx,cy)}catch(e){}
     if(!g)g=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
     ['#ffc4ea','#c4dcff','#c8ffe8','#fff3bf','#ffd3c4','#ffc4ea'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));return g}
+  if(t.grad){const g=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);t.grad.forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));return g}
   if(t.field==='anod'){const g=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,'#2f55d8');g.addColorStop(.5,'#7b3bd9');g.addColorStop(1,'#2fb3d8');return g}
   return t.field;
 }
@@ -378,6 +396,7 @@ function drawFace(x,mode,t,days,back){
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.shadowBlur=0;
   if(mode==='c'){x.fillStyle=fieldStyle(x,t,c,c,R);x.fillRect(0,0,s,s);const g=x.createRadialGradient(c*.75,c*.65,0,c,c,R);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.2)');x.fillStyle=g;x.fillRect(0,0,s,s)}
   else{x.fillStyle=mode==='r'?gray(fv):'#4a4a4a';x.fillRect(0,0,s,s)}
+  if(mode==='c'&&t.stars){let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;x.save();x.fillStyle='#ffffff';for(let k=0;k<150;k++){const a=rnd()*Math.PI*2,q=Math.sqrt(rnd())*R*.76;x.globalAlpha=.3+rnd()*.65;x.beginPath();x.arc(c+q*Math.cos(a),c+q*Math.sin(a),.5+rnd()*1.9,0,Math.PI*2);x.fill()}x.restore()}
   const rel=mode==='c'?t.relief:mode==='r'?gray(rv):'#ffffff';
   x.save();x.beginPath();x.arc(c,c,R*.762,0,Math.PI*2);x.clip();
   guilloche(x,c,c,R,mode==='c'?rel:mode==='r'?gray(Math.min(255,fv+60)):'#8a8a8a',mode==='c'?.1:mode==='r'?.45:.22,s*.0018);
@@ -391,7 +410,7 @@ function drawFace(x,mode,t,days,back){
     arcText(x,days===1?'DAY SOBER':'DAYS SOBER',c,c,ar,as,false);
     arcText(x,'ONE DAY AT A TIME',c,c,ar,as,true);
     star(x,c-ar,c,s*.018);star(x,c+ar,c,s*.018);
-    const str=String(days),fs=s*(str.length<2?.6:str.length<3?.48:.37);
+    const str=String(days),fs=s*(str.length<2?.6:str.length<3?.48:str.length<4?.37:.29);
     x.font='900 '+fs+'px '+SERIF;x.textAlign='center';x.textBaseline='alphabetic';
     const m=x.measureText(str),asc=m.actualBoundingBoxAscent||fs*.7,des=m.actualBoundingBoxDescent||0,y=c+(asc-des)/2-s*.01;
     if(mode==='c'){const g=x.createLinearGradient(0,y-asc,0,y);g.addColorStop(0,mixc(t.relief,'#ffffff',.4));g.addColorStop(1,mixc(t.relief,'#000000',.15));x.fillStyle=g}
@@ -420,7 +439,7 @@ function coin2D(x,size,t,label,locked){
   x.restore();
   x.lineWidth=R*.07;g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,mixc(edge,'#ffffff',.65));g.addColorStop(1,mixc(edge,'#000000',.45));x.strokeStyle=g;x.beginPath();x.arc(c,c,R*.875,0,Math.PI*2);x.stroke();
   x.lineWidth=Math.max(1,R*.018);x.strokeStyle=rel;x.globalAlpha=.6;x.beginPath();x.arc(c,c,R*.72,0,Math.PI*2);x.stroke();x.globalAlpha=1;
-  if(label){const fs=R*(label.length<2?.92:label.length<3?.74:.56);x.font='900 '+fs+'px '+SERIF;x.textAlign='center';x.textBaseline='middle';
+  if(label){const fs=R*(label.length<2?.92:label.length<3?.74:label.length<4?.56:.44);x.font='900 '+fs+'px '+SERIF;x.textAlign='center';x.textBaseline='middle';
     x.fillStyle='rgba(0,0,0,.5)';x.fillText(label,c+R*.025,c+R*.08);x.fillStyle=locked?rel:mixc(t.relief,'#ffffff',.15);x.fillText(label,c,c+R*.05)}
 }
 
@@ -523,7 +542,7 @@ function applyTier(i){
   st.setProperty('--bg1',t.bg1);st.setProperty('--bg2',t.bg2);st.setProperty('--beam',t.beam);st.setProperty('--ac',t.ac);
   $('themeColor').setAttribute('content',t.bg1);
   if(G){G.mE.color.set(t.edge);G.mL.color.set(t.edge);G.top.color.set(t.beam);G.rim.color.set(t.beam);setEnv(t)}
-  $('pFrom').src=mini(i);$('pTo').src=mini(Math.min(9,i+1));$('pTo').style.visibility=i<9?'visible':'hidden';
+  $('pFrom').src=mini(i);$('pTo').src=mini(Math.min(MS.length,i+1));$('pTo').style.visibility=i<MS.length?'visible':'hidden';
   $('ghost').textContent=t.n.toUpperCase();fitGhost();
   faceKey='';
 }
@@ -600,11 +619,12 @@ function countUp(){if(reduce)return;const v=elNow()/(30.44*DAY)*(+S.spendM||0),t
 function thumb(i,locked){const k=i+(locked?'L':'')+fontReady;if(thumbs[k])return thumbs[k];const cv=document.createElement('canvas');cv.width=cv.height=184;coin2D(cv.getContext('2d'),184,T[i+1],String(MS[i]),locked);return thumbs[k]=cv.toDataURL()}
 function renderGrid(){
   const el=elNow(),e=earnedAt(el);
-  $('earnedL').textContent=e+' of 9 earned';
-  $('grid').innerHTML=MS.map((m,i)=>{const got=i<e,nx=i===e,sub=nx?'in '+dur(m*DAY-el):MSN[i];let ring='';
+  $('earnedL').textContent=e+' of '+MS.length+' earned';
+  const card=(m,i)=>{const got=i<e,nx=i===e,sub=nx?'in '+dur(m*DAY-el):MSN[i];let ring='';
     if(nx){const pv=i?MS[i-1]*DAY:0,p=Math.max(0,Math.min(1,(el-pv)/(m*DAY-pv)));ring='<svg class="rg" viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="47" pathLength="100"/><circle class="prg" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100-p*100).toFixed(1)+'"/></svg>'}
     const lk=!got&&!nx?'<span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>':'';
-    return '<button class="coin'+(got?' got':' lock')+(nx?' nx':'')+'" data-i="'+i+'" style="--c:'+T[i+1].ac+'"><span class="cw"><img alt="" src="'+thumb(i,!got)+'">'+ring+lk+'</span><b>'+T[i+1].n+'</b><small>'+esc(sub)+'</small></button>'}).join('');
+    return '<button class="coin'+(got?' got':' lock')+(nx?' nx':'')+'" data-i="'+i+'" style="--c:'+T[i+1].ac+'"><span class="cw"><img alt="" src="'+thumb(i,!got)+'">'+ring+lk+'</span><b>'+T[i+1].n+'</b><small>'+esc(sub)+'</small></button>'};
+  $('grid').innerHTML=SECS.map(([name,a,b])=>{const n=Math.max(0,Math.min(b,e)-a);return '<p class="gsec">'+name+' <span>'+n+' of '+(b-a)+'</span></p><div class="grid">'+MS.slice(a,b).map((m,k)=>card(m,a+k)).join('')+'</div>'}).join('');
 }
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('.coin');if(!b)return;const i=+b.dataset.i;
   toast(elNow()>=MS[i]*DAY?T[i+1].n+' coin, earned '+fmtDay(S.start+MS[i]*DAY):T[i+1].n+' coin unlocks at '+MSN[i])});
@@ -638,7 +658,7 @@ function tick(){
   lastE=e;updateFaces(d,e);
   const h=Math.floor(el%DAY/36e5),m=Math.floor(el%36e5/6e4),s=Math.floor(el%6e4/1e3);
   $('kD').textContent=d;$('kH').textContent=p2(h);$('kM').textContent=p2(m);$('kS').textContent=p2(s);
-  if(e<9){const nx=MS[e]*DAY,pv=e?MS[e-1]*DAY:0;$('bar').style.width=Math.min(100,(el-pv)/(nx-pv)*100).toFixed(2)+'%';$('nextl').innerHTML='<b>'+esc(T[e+1].n)+' coin</b> in '+esc(dur(nx-el))}
+  if(e<MS.length){const nx=MS[e]*DAY,pv=e?MS[e-1]*DAY:0;$('bar').style.width=Math.min(100,(el-pv)/(nx-pv)*100).toFixed(2)+'%';$('nextl').innerHTML='<b>'+esc(T[e+1].n)+' coin</b> in '+esc(dur(nx-el))}
   else{$('bar').style.width='100%';$('nextl').textContent='Every coin earned'}
   const money=rand(el/(30.44*DAY)*(+S.spendM||0));$('tMoney').textContent=money;if(performance.now()>countTo)$('sMoney').textContent=money;
   $('sHours').textContent=Math.floor(el/36e5).toLocaleString('en-ZA');
