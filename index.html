@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#07090b" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Sober">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -22,7 +22,8 @@
    COLOUR and TYPE: each coin brings its own backdrop and light (steel, bronze, silver, gold, holo...). Cinzel engraving, system sans for the UI.
    LAYOUT: the coin stage fills the top of Today; name, progress, time and two quiet chips under it; floating tab bar. */
 :root{--bg1:#07090b;--bg2:#1c242b;--beam:#d3e2f2;--ac:#c6d3e0;--ink:#f2f4f7;--mute:rgba(242,244,247,.58);--line:rgba(255,255,255,.09);--panel:rgba(255,255,255,.045);--serif:"Cinzel",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;--gap:0px;--navh:56px;--navb:max(14px,calc(env(safe-area-inset-bottom) + 14px))}
-.probe{position:fixed;left:0;width:0;visibility:hidden;pointer-events:none}#vp{top:0;bottom:0}#sa{top:0;height:0;padding-top:env(safe-area-inset-top)}
+.probe{position:fixed;left:0;width:0;visibility:hidden;pointer-events:none}#vp{top:0;bottom:0}
+html.short{--navb:6px}#sa{top:0;height:0;padding-top:env(safe-area-inset-top)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;background:var(--bg1)}
 body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -497,24 +498,21 @@ function applyTier(i){
 }
 
 /* ---------- iPhone home screen fix ----------
-   After the keyboard opens once, iOS can shrink a home screen app's viewport by the
-   status bar height and leave a dead band at the bottom. Re-measure on blur, and if
-   it stays short, extend the layout by the missing amount (--gap). */
+   Some home screen installs only draw down to (screen height - status bar height), leaving a
+   dead strip at the bottom that content cannot render into. Detect that and drop the extra
+   bottom safe-area spacing so the tab bar sits just above the cut. Also re-measure after the
+   keyboard closes, which can heal a viewport that got stuck short. */
 let GAP=0;const maxH={};
 const isStandalone=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}};
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
 const vpH=()=>$('vp').getBoundingClientRect().height||innerHeight;
 function noteH(){if(typing())return;const k=Math.round(innerWidth),v=vpH();if(!maxH[k]||v>maxH[k])maxH[k]=v}
+let SHORT=false;
 function fixGap(){
   if(typing())return;
-  let gap=0;
-  if(isStandalone()){
-    const k=Math.round(innerWidth),v=vpH();let full=maxH[k]||v;
-    const sa=parseFloat(getComputedStyle($('sa')).paddingTop)||0;
-    if(sa>0&&innerHeight>=innerWidth){const sh=Math.max(screen.width,screen.height);if(sh-v>=16&&sh-v<=72)full=Math.max(full,sh)}
-    const g=Math.round(full-v);if(g>=16&&g<=72)gap=g;
-  }
-  if(gap!==GAP){GAP=gap;document.documentElement.style.setProperty('--gap',gap+'px');sizeFx();requestAnimationFrame(sizeStage)}
+  let short=false;
+  if(isStandalone()){const sa=parseFloat(getComputedStyle($('sa')).paddingTop)||0,v=vpH();if(sa>0&&innerHeight>=innerWidth){const d=Math.max(screen.width,screen.height)-v;short=d>=16&&d<=72}}
+  if(short!==SHORT){SHORT=short;document.documentElement.classList.toggle('short',short);requestAnimationFrame(sizeStage)}
 }
 function heal(){
   if(typing())return;
