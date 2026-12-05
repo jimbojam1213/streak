@@ -448,7 +448,7 @@ html.short .show{padding-bottom:16px}
       <div class="grp" style="margin-top:22px"><label class="it"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="lab">Coin sounds</span><span class="sw"><input type="checkbox" id="fSound" role="switch" aria-label="Coin sounds"><i></i></span></label></div>
       <p class="gh">Watch a reveal</p>
       <div class="pvs" id="pvs"></div>
-      <p class="foot">Every realm opens its coins in its own way. Watching one won't open any of your coins.</p>
+      <p class="foot">Your coins cycle through these 15, a new one every 3 coins. Tap one to watch it on your latest coin. It won't open any of your coins.</p>
       <div class="grp" style="margin-top:24px"><button class="reset" id="slipBtn"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>I had a drink</button></div>
       <p class="foot">Stopping after heavy drinking can cause withdrawal. If you get shaking, sweating, a racing heart or confusion, see a doctor.</p>
     </div>
@@ -640,7 +640,7 @@ if(S.spendM==null)S.spendM=2750;
 if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];
 function migrate(o){if(!o||o.cv===2)return false;if(o.seen!=null&&o.seen>0)o.seen=MS.indexOf(MSO[Math.min(o.seen,MSO.length)-1])+1;o.cv=2;return true}
 if(migrate(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-if(S.rv!==3){S.seen=0;S.rv=3;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.rv!==4){S.seen=0;S.rv=4;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let ref=null;
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref)ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}
@@ -1449,15 +1449,84 @@ vec4 bg(vec2 q,vec2 uv){
  c+=vec3(1.,.9,.7)*exp(-rr*rr*(4.-3.*pil))*(.1+2.*pil);
  if(b>=0.){c+=gold*exp(-abs(rr-(1.+b*2.5))*9.)*exp(-b*1.5);}
  return vec4(c*vig(q),1.);
+}`,
+// Fireworks: a night city sky fills with bursts; a final rocket climbs to the centre and the coin explodes out of it
+Fireworks:`
+vec3 fwc(float h){return .5+.5*cos(6.2832*(h+vec3(0.,.33,.67)));}
+float fwb(vec2 q,vec2 c,float age,float s0,float sz){
+ if(age<0.||age>2.4)return 0.;
+ vec2 d=q-c;d.y+=.32*age*age;
+ float an=atan(d.y,d.x),n=26.,sec=floor((an/6.2832+.5)*n),ca=(sec+.5)/n*6.2832-PI;
+ vec2 dir=vec2(cos(ca),sin(ca));
+ float R=sz*(.8+.35*h21(vec2(sec,s0)))*(1.-exp(-age*3.));
+ float along=dot(d,dir),perp=abs(dot(d,vec2(-dir.y,dir.x)));
+ float fade=exp(-age*1.5)*(.65+.35*sin(age*28.+sec*1.7));
+ return (exp(-length(d-dir*R)*45.)*1.5+exp(-perp*75.)*ss(R-.45*sz,R,along)*step(along,R+.01)*.6+exp(-length(d)*5.)*exp(-age*7.)*.5)*fade;
+}
+vec4 bg(vec2 q,vec2 uv){
+ float t=uT,k=uK,b=uB,rr=length(q),pre=step(b,-.5),kk=pre*k;
+ vec3 c=mix(vec3(.01,.008,.03),vec3(.05,.04,.12),sat(uv.y*1.1));
+ c+=vec3(.9,.9,1.)*stars(q,9.,.95,t)*.6;
+ float tau=t+4.*kk*kk+(1.-pre)*4.;
+ vec3 fw=vec3(0.);
+ for(int i=0;i<7;i++){
+  float fi=float(i),rate=.2+.05*fi,x=tau*rate+h21(vec2(fi,uS*7.)),cyc=floor(x),age=fract(x)/rate;
+  vec2 cc=vec2(h21(vec2(cyc,fi))*2.4-1.2,h21(vec2(fi,cyc+3.))*2.2+.3);
+  fw+=fwc(h21(vec2(cyc,fi+9.)))*fwb(q,cc,age-.35,cyc+fi*13.,.6+.6*h21(vec2(cyc*1.3,fi))+.6*kk);
+  if(age<.35){float ra=age/.35;vec2 rp=vec2(cc.x+.05*sin(ra*9.),mix(-2.4,cc.y,ra));fw+=vec3(1.,.85,.6)*(exp(-length(q-rp)*60.)+exp(-abs(q.x-rp.x)*90.)*ss(rp.y-.5,rp.y,q.y)*step(q.y,rp.y)*.25)*.8;}
+ }
+ if(pre>.5&&kk>.72){float ra=sat((kk-.72)/.28);vec2 rp=vec2(.04*sin(ra*10.),mix(-2.6,0.,ra*ra*(3.-2.*ra)));fw+=vec3(1.,.9,.7)*(exp(-length(q-rp)*45.)*1.5+exp(-abs(q.x-rp.x)*70.)*ss(rp.y-.9,rp.y,q.y)*step(q.y,rp.y)*.35);}
+ if(b>=0.){fw+=fwc(uS)*fwb(q,vec2(0.),b,7.,2.1)*1.6+fwc(uS+.5)*fwb(q,vec2(0.),b-.18,3.,1.4)*1.2;c+=vec3(1.,.95,.9)*exp(-rr*rr*1.5)*exp(-b*3.)*.8;}
+ c+=fw;
+ float sky=-2.1+.4*max(h21(vec2(floor(q.x*3.5),4.)),.6*h21(vec2(floor(q.x*7.3),2.)));
+ float city=sd(sky-.005,sky+.005,q.y);
+ vec2 wq=vec2(q.x*26.,q.y*30.);float win=step(.8,h21(floor(wq)))*step(q.y,sky-.05)*sd(.0,.3,length(fract(wq)-.5));
+ c=mix(c,vec3(.012,.01,.02)+fw*.06+vec3(1.,.8,.45)*win*.55,city);
+ return vec4(c*vig(q),1.);
+}`,
+// Fireflies: a dark meadow; the fireflies wake, circle in and gather into the coin
+Fireflies:`
+vec4 bg(vec2 q,vec2 uv){
+ float t=uT,k=uK,b=uB,rr=length(q),pre=step(b,-.5),kk=pre*k;
+ vec3 c=mix(vec3(.004,.016,.02),vec3(.02,.07,.09),sat(uv.y*1.2));
+ c+=vec3(.75,.85,1.)*stars(q,8.,.955,t)*.5;
+ vec2 mp=vec2(1.05,2.35);c+=vec3(.9,.95,1.)*(sd(.16,.18,length(q-mp))*.85+exp(-length(q-mp)*2.5)*.12);
+ float tl=-1.5+.35*fb3(vec2(q.x*1.3,2.))+.25*pow(n2(vec2(q.x*5.,3.)),2.);
+ float gr=-2.05+.06*n2(vec2(q.x*40.,1.))+.04*sin(q.x*13.+t*.8);
+ c+=vec3(.04,.14,.13)*exp(-abs(q.y-tl)*1.4)*.7;
+ c=mix(c,vec3(.006,.022,.02),sd(tl-.01,tl+.01,q.y)*.9);c=mix(c,vec3(.002,.008,.006),sd(gr-.006,gr+.006,q.y));
+ float acc=0.;
+ for(int i=0;i<44;i++){
+  float fi=float(i),h=h21(vec2(fi,uS*9.+1.));
+  vec2 home=vec2(h21(vec2(fi,2.))*2.8-1.4,h21(vec2(fi,3.))*4.2-2.);
+  vec2 wan=home+vec2(sin(t*.45*(.6+h)+fi),cos(t*.33*(.6+h)+fi*1.7))*.32;
+  float g=ss(.05+.35*h,.7+.2*h,kk),a=fi*2.39996+t*(1.2+2.5*g);
+  vec2 orb=vec2(cos(a),sin(a))*mix(1.7,1.06,ss(.45,.95,kk))*(1.+.12*sin(fi*1.3));
+  vec2 p=b>=0.?mix(vec2(cos(a),sin(a))*1.06,wan,ss(0.,2.5,b)):mix(wan,orb,g);
+  float bl=.3+.7*pow(.5+.5*sin(t*(1.4+h*2.)+fi*3.),3.),d=length(q-p);
+  acc+=(exp(-d*38.)*1.7+exp(-d*8.)*.16)*bl;
+ }
+ c+=vec3(.78,1.,.38)*acc+vec3(.6,1.,.35)*exp(-rr*rr*2.2)*.55*ss(.55,1.,kk);
+ if(b>=0.)c+=vec3(.75,1.,.5)*exp(-rr*rr*1.4)*exp(-b*2.)*.5;
+ return vec4(c*vig(q),1.);
 }`
 };
 
-const RVD={Cavern:3.6,Volcano:3.8,Desert:3.6,Ocean:3.8,Rainforest:3.6,Savanna:4.2,Glacier:3.9,Storm:4,Bloom:3.9,Aurora:3.9,Nebula:4,Cosmos:3.4,legend:4};
-const RVLINE={Cavern:'Something is glowing in the dark',Volcano:'Something is forging in the magma',Desert:'Something is buried in the sand',Ocean:'Something is rising from the deep',Rainforest:'Something is hiding behind the falls',Savanna:'Something is waiting for sunrise',Glacier:'Something is frozen in the ice',Storm:'Something is gathering in the storm',Bloom:'Something is waiting to bloom',Aurora:'The lights are gathering',Nebula:'A star is about to be born',Cosmos:'Something is coming in at light speed',legend:'The seal is ready to break'};
+const RVD={Fireworks:4.2,Fireflies:4,Cavern:3.6,Volcano:3.8,Desert:3.6,Ocean:3.8,Rainforest:3.6,Savanna:4.2,Glacier:3.9,Storm:4,Bloom:3.9,Aurora:3.9,Nebula:4,Cosmos:3.4,legend:4};
+const RVLINE={Fireworks:'The sky is about to light up',Fireflies:'The fireflies are waking up',Cavern:'Something is glowing in the dark',Volcano:'Something is forging in the magma',Desert:'Something is buried in the sand',Ocean:'Something is rising from the deep',Rainforest:'Something is hiding behind the falls',Savanna:'Something is waiting for sunrise',Glacier:'Something is frozen in the ice',Storm:'Something is gathering in the storm',Bloom:'Something is waiting to bloom',Aurora:'The lights are gathering',Nebula:'A star is about to be born',Cosmos:'Something is coming in at light speed',legend:'The seal is ready to break'};
 const RVFG={Volcano:1,Desert:1,Ocean:1,Rainforest:1,Savanna:1,Glacier:1,Storm:1,Bloom:1};
 const STK=[.08,.24,.38,.5,.6,.69,.77,.84,.9,.95],RLK=[.34,.52,.7],RDIR=[1,-1,1];
 const c01=v=>v<0?0:v>1?1:v,lrp=(a,b,f)=>a+(b-a)*f,eOC=p=>1-Math.pow(1-p,3),eOB=p=>{const q=p-1;return 1+2.70158*q*q*q+1.70158*q*q};
 let RLM=null;const RLMM={};
+const ANIM=['Storm','Nebula','Volcano','Ocean','Bloom','Fireworks','Savanna','Aurora','Cosmos','Glacier','Rainforest','Cavern','Fireflies','Desert','legend'];
+const ANAME={Storm:'Lightning',Nebula:'Star birth',Volcano:'Forge',Ocean:'Breach',Bloom:'Blossom',Fireworks:'Fireworks',Savanna:'Sunrise',Aurora:'Northern lights',Cosmos:'Warp',Glacier:'Thaw',Rainforest:'Waterfall',Cavern:'Crystal cave',Fireflies:'Fireflies',Desert:'Dust devil',legend:'Golden seal'};
+const ACOL={Storm:'#9fb3ff',Nebula:'#c49bff',Volcano:'#ff7a3d',Ocean:'#6fdcf5',Bloom:'#ff9cc8',Fireworks:'#ffd36b',Savanna:'#ffad4d',Aurora:'#6ff2c8',Cosmos:'#8fb4ff',Glacier:'#bfeeff',Rainforest:'#7ef0a0',Cavern:'#9fd8ff',Fireflies:'#d4ff6b',Desert:'#ffc06b',legend:'#ffd98a'};
+const AORD=[ANIM.slice()];
+// coin n gets animation number floor((n-1)/3) of an endless list of 15-long cycles. Each new cycle reshuffles
+// the previous one within its first, middle and last five, so the ones seen longest ago still come first.
+function animOf(i){const g=Math.max(0,Math.floor((i-1)/3)),c=Math.floor(g/15);
+  while(AORD.length<=c){const n=AORD.length,r=seeded(n*7919+11),prev=AORD[n-1],sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const m=Math.floor(r()*(k+1));const x=a[k];a[k]=a[m];a[m]=x}return a};AORD.push([...sh(prev.slice(0,5)),...sh(prev.slice(5,10)),...sh(prev.slice(10))])}
+  return AORD[c][g%15]}
 function rvMat(kind){
   if(RLMM[kind])return RLMM[kind];
   const fs=RV_HEAD+RVS[kind]+(RVFG[kind]?'':'\nvec4 fg(vec2 q,vec2 uv){return vec4(0.);}');
@@ -1489,6 +1558,8 @@ function rvCoinFx(kind,k,b){
   case 'Aurora':return pre&&k<.72?null:{s:pre?.5+.5*eOB(c01((k-.72)/.28)):1,e:[.4,1,.8],ei:pre?1.6:1.6*Math.exp(-b*2)};
   case 'Nebula':return pre?null:{s:.25+.75*eOB(c01(b/.6)),e:[.95,.8,1],ei:1.8*Math.exp(-b*1.8)};
   case 'Cosmos':return pre&&k<.9?null:{s:pre?.2+.8*eOB(c01((k-.9)/.1)):1,e:[.7,.85,1],ei:pre?1.8:1.8*Math.exp(-b*2.2)};
+  case 'Fireworks':return pre?null:{s:.3+.7*eOB(c01(b/.55)),e:[1,.9,.7],ei:1.6*Math.exp(-b*2)};
+  case 'Fireflies':return pre&&k<.85?null:{s:pre?.5+.5*eOB(c01((k-.85)/.15)):1,e:[.8,1,.45],ei:pre?1.6:1.6*Math.exp(-b*2)};
   default:return pre&&k<.86?null:{s:pre?.4+.6*eOB(c01((k-.86)/.14)):1,e:[1,.85,.5],ei:pre?1.8:1.8*Math.exp(-b*2)};
   }
 }
@@ -1530,6 +1601,8 @@ const RVEV={
   Rainforest:[[.45,()=>buzz()]],
   Glacier:[[.9,()=>{const c=coinCenter();sparks(c[0],c[1],80)}]],
   Storm:STK.map(x=>[x,()=>bolt(false)]),
+  Fireflies:[[.82,()=>{const c=coinCenter();implode(c[0],c[1],80)}]],
+  Fireworks:[[.25,()=>buzz()],[.5,()=>buzz()],[.72,()=>buzz()]],
   Aurora:[[.42,()=>{const c=coinCenter();implode(c[0],c[1],110)}]],
   Nebula:[[.86,()=>{const c=coinCenter();implode(c[0],c[1],120)}]],
   legend:RLK.map((x,i)=>[x,()=>ringFx(i)]).concat([[.86,()=>{buzz();setTimeout(buzz,60)}]])
@@ -1539,7 +1612,9 @@ const RVBOOM={
   Bloom:()=>{const [cx,cy]=coinCenter(),R=SHOW.L.D/2,t=T[SHOW.i];for(let i=0;i<46;i++){const an=Math.random()*6.283,sp=2+Math.random()*5;parts.push({k:'pt',x:cx+Math.cos(an)*R*1.2,y:cy+Math.sin(an)*R*1.2,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1,rot:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,l:1,d:.006+Math.random()*.006,c:[t.ac,'#ffffff',mixc(t.ac,'#ffffff',.5)][i%3]})}},
   Desert:()=>{const [cx,cy]=coinCenter(),R=SHOW.L.D/2;for(let i=0;i<120;i++)parts.push({k:'v',cx,cy,a:Math.random()*6.28,r:R*(.9+Math.random()*.6),w:.04+Math.random()*.05,vr:3+Math.random()*6,l:1,d:.01+Math.random()*.012,s:1+Math.random()*1.8,c:PCOL.sand[i%3]})},
   Volcano:()=>{const c=coinCenter();embers(c[0],c[1],120)},
-  Savanna:()=>{const c=coinCenter();embers(c[0],c[1],80)}
+  Savanna:()=>{const c=coinCenter();embers(c[0],c[1],80)},
+  Fireworks:()=>{const [cx,cy]=coinCenter();for(let i=0;i<140;i++){const an=Math.random()*6.283,sp=2+Math.random()*7;parts.push({k:'s',x:cx,y:cy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:1,d:.012+Math.random()*.012,w:1+Math.random()*1.8,c:['#ff6b8a','#ffd36b','#6bd6ff','#b98cff','#7dffb0','#ffffff'][i%6]})}},
+  Fireflies:()=>{const [cx,cy]=coinCenter(),R=SHOW.L.D/2;for(let i=0;i<50;i++)parts.push({k:'e',x:cx+(Math.random()-.5)*R*2.4,y:cy+(Math.random()-.5)*R*2.4,vy:-(.3+Math.random()*1.2),ph:Math.random()*6.28,l:1,d:.005+Math.random()*.006,r:1.2+Math.random()*1.8,c:Math.random()<.6?'#d4ff6b':'#ffffff',dl:0})}
 };
 function startClimax(){
   const S0=SHOW,sh=$('show'),big=!!(S0.all&&S0.all.length>8),d=RVD[S0.kind]||3.8;
@@ -1567,6 +1642,11 @@ const KSB={};function pluck(a,t,f,v){const sr=a.sampleRate;let b=KSB[f];if(!b){c
   const s=a.createBufferSource(),g=a.createGain(),lp=a.createBiquadFilter();s.buffer=b;lp.type='lowpass';lp.frequency.value=Math.min(9000,f*7);g.gain.value=v;s.connect(lp);lp.connect(g);send(a,g,.45);s.start(t)}
 function thunder(a,t,v,len){nly(a,noise(a),t,.09,'highpass',1800,900,.7,v*.9,.003,.07,.3);nly(a,bnoise(a),t+.02,len,'lowpass',420,70,.7,v,.02,len*.9,.45);osc(a,t,len*.7,'sine',58,32,v*.5,.02,len*.6,.3)}
 const RVSND={
+  Fireworks(a,t,d){for(let i=0;i<10;i++){const st=t+Math.pow(i/9,.8)*d*.85+Math.random()*.15;osc(a,st,.5,'sine',700+Math.random()*300,2200+Math.random()*900,.04,.05,.3,.3);const bt=st+.5;nly(a,noise(a),bt,.5,'lowpass',2400,200,.7,.35,.004,.45,.45,Math.random()*1.4-.7);for(let j=0;j<10;j++)tik(a,bt+.08+Math.random()*.6,3000+Math.random()*4000,.08,6,.35)}
+    osc(a,t+d*.75,d*.25,'sine',500,2600,.06,.05,.05,.3);nly(a,bnoise(a),t+d,2.2,'lowpass',900,80,.7,.7,.005,2,.5);for(let j=0;j<40;j++)tik(a,t+d+.1+Math.random()*1.4,2500+Math.random()*5000,.1,6,.4)},
+  Fireflies(a,t,d){for(let i=0;i<Math.floor(d*5);i++)osc(a,t+i/5+Math.random()*.05,.06,'sine',4400+Math.random()*300,0,.025,.004,.05,.25);
+    const sc=[523,659,784,988,1175,1319];for(let i=0;i<14;i++)ping(a,t+d*(.1+.8*i/13)+Math.random()*.1,sc[Math.floor(Math.random()*6)],.05,1.2,.8);
+    [262,330,392,494].forEach((f,i)=>osc(a,t+i*.3,d+.6-i*.3,'sine',f,0,.035,d*.6,.5,.7,(i-1.5)*4))},
   Cavern(a,t,d){nly(a,bnoise(a),t,d+.8,'lowpass',90,240,.8,.5,.9,.6,.3);osc(a,t,d+.4,'sine',55,65,.09,1,.5,.4);
     const sc=[1047,1175,1319,1568,1760,2093,2349,2637,3136];for(let i=0;i<20;i++){const x=i/19;ping(a,t+d*(.06+.8*(1-Math.pow(1-x,1.5))),sc[Math.min(8,Math.floor(x*9))]*(i%4===3?.5:1),.05+.08*x,.5+.7*(1-x),.75)}
     nly(a,noise(a),t+d*.55,d*.45,'bandpass',500,7000,1.4,.16,d*.42,.03,.45)},
@@ -1608,10 +1688,9 @@ const RVSND={
     RLK.forEach((x,i)=>{const st=t+x*d;nly(a,noise(a),st,.12,'bandpass',260+i*80,200,4,.6,.003,.1,.3);bell(a,st,[392,523,659][i],.18,2.2)});
     [196,247,294,392].forEach((f,i)=>osc(a,t+d*.72,d*.35+1.2,'sawtooth',f,0,.025,d*.3,1,.7,(i-1.5)*7));bell(a,t+d,784,.22,3.5)}
 };
-/* Settings: watch any realm's reveal without touching progress */
-{const pv=$('pvs');if(pv){const list=REALMS.map((R,k)=>({n:R.n,c:R.ac,i:T.findIndex(t=>t&&t.daily&&t.ri===k)})).concat([{n:'Milestone',c:'#ffd98a',i:-1}]);
-  pv.innerHTML=list.map((o,k)=>'<button class="rc done" data-k="'+k+'" style="--c:'+o.c+'"><i></i>'+esc(o.n)+'</button>').join('');
-  pv.addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b||SHOW)return;const o=list[+b.dataset.k];let i=o.i;if(i<0){i=1;const el=elNow();for(let j=1;j<T.length;j++)if(T[j].ms&&el>=MS[j-1]*DAY)i=j}openShow(i,'preview');ting(false)})}}
+/* Settings: watch any animation on your latest coin, without touching progress */
+{const pv=$('pvs');if(pv){pv.innerHTML=ANIM.map(k=>'<button class="rc done" data-a="'+k+'" style="--c:'+ACOL[k]+'"><i></i>'+esc(ANAME[k])+'</button>').join('');
+  pv.addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b||SHOW)return;let i=1;const el=elNow();for(let j=1;j<T.length;j++)if(el>=MS[j-1]*DAY)i=j;openShow(i,'preview',0,null,false,b.dataset.a);ting(false)})}}
 
 function hostLayout(host,res){
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return null;
@@ -1760,7 +1839,7 @@ function drawGlow(){if(!G.CW)return;const W=Math.max(2,Math.round(G.CW/4)),H=Mat
 function mysThumb(i){const k='q'+i+fontReady;if(bigs[k])return bigs[k];const cv=document.createElement('canvas');cv.width=cv.height=520;coin2D(cv.getContext('2d'),520,T[i],'?',true);return bigs[k]=cv.toDataURL()}
 function setTexts(i,anim){
   const t=T[i],el=elNow(),got=SHOW.mode==='preview'||el>=MS[i-1]*DAY,mode=SHOW.mode,tot=SHOW.all?SHOW.all.length:1,pos=SHOW.all?SHOW.all.indexOf(i)+1:1,more=mode==='unlock'&&!!SHOW.q&&SHOW.q.length>1;
-  const kick=mode==='unlock'?(t.first?'New realm: '+t.realm:tot>1?'Coin '+pos+' of '+tot:'New coin unlocked'):mode==='preview'?(t.daily?t.realm+' realm preview':'Milestone preview'):mode==='replay'?'Coin unlocked':got?'Your coin':'Locked coin';
+  const kick=mode==='unlock'?(t.first?'New realm: '+t.realm:tot>1?'Coin '+pos+' of '+tot:'New coin unlocked'):mode==='preview'?ANAME[SHOW.kind]+' preview':mode==='replay'?'Coin unlocked':got?'Your coin':'Locked coin';
   $('shKick').innerHTML=anim?[...kick].map((c,k)=>'<span style="animation-delay:'+(80+k*28)+'ms">'+esc(c)+'</span>').join(''):esc(kick);
   $('shName').textContent=!got&&t.daily?'Mystery coin':t.n;
   const sub=MSN[i-1]+' sober',m=sub.match(/^(\d+) ([a-z]+?)s? sober$/),lab=c=>c+' '+m[2]+(c===1?'':'s')+' sober';
@@ -1771,9 +1850,9 @@ function setTexts(i,anim){
   $('shHint').style.visibility=SHOW.got?'visible':'hidden';
   $('shRp').hidden=!(mode!=='unlock'&&got);
 }
-function openShow(i,mode,extra,queue,auto){
+function openShow(i,mode,extra,queue,auto,anim){
   const t=T[i],el=elNow(),got=mode==='preview'||el>=MS[i-1]*DAY,sh=$('show'),st=$('shStage'),rev=mode!=='view',pow=T[i].pow!=null?T[i].pow:Math.min(1,i/21);
-  const jr=rev&&got&&!!G&&!reduce,kind=t.daily?t.realm:'legend',big=!!(queue&&queue.length>8);
+  const jr=rev&&got&&!!G&&!reduce,kind=anim||animOf(i),big=!!(queue&&queue.length>8);
   if(rev)parts.length=0;
   SHOW={i,mode,got:got&&!!G,extra:extra||0,stage:rev?'pre':'done',L:null,pow,cd:1.15+.55*pow,hd:.2+.06*pow,t0:performance.now(),q:queue||null,all:queue||null,auto:!!auto,jr,kind,bt:0};
   ['bg1','bg2','beam','ac'].forEach(k=>sh.style.setProperty('--'+k,t[k]));
@@ -1790,7 +1869,7 @@ function openShow(i,mode,extra,queue,auto){
     sh.classList.add('pre');
     const multi=!!(SHOW.q&&SHOW.q.length>1);sh.classList.toggle('multi',multi);
     if(multi){const sk=$('stk').children;sk[0].style.backgroundImage='url('+mysThumb(SHOW.q[1])+')';sk[1].style.backgroundImage=SHOW.q[2]?'url('+mysThumb(SHOW.q[2])+')':'none'}
-    $('shKick').textContent=mode==='replay'?'Replay':mode==='preview'?(t.daily?t.realm+' realm':'Milestone coin'):multi?SHOW.q.length+' coins waiting':MSN[i-1]+' sober';
+    $('shKick').textContent=mode==='replay'?'Replay':mode==='preview'?ANAME[kind]:multi?SHOW.q.length+' coins waiting':MSN[i-1]+' sober';
     $('shName').textContent=mode==='replay'?MSN[i-1]+' coin':mode==='preview'?'Preview':'New coin';
     $('shSub').textContent=jr?RVLINE[kind]:'Tap the coin to break the seal';
     $('shMeta').textContent='';$('shGo').textContent=SHOW.auto?'Opening coins':multi?'Open all coins':'Reveal';$('shHint').style.visibility='hidden';$('shRp').hidden=true;
@@ -1851,7 +1930,7 @@ $('shGo').addEventListener('click',()=>{if(!SHOW)return;const s=SHOW.stage;
   if(s==='charge'||s==='hold'||s==='climax')return;
   if(SHOW.mode==='unlock'){if(SHOW.q&&SHOW.q.length>1){if(!SHOW.auto)nextCoin()}else claim()}else closeShow(false)});
 $('shMys').addEventListener('click',reveal);
-$('shRp').addEventListener('click',()=>{if(SHOW)openShow(SHOW.i,SHOW.mode==='preview'?'preview':'replay')});
+$('shRp').addEventListener('click',()=>{if(SHOW)openShow(SHOW.i,SHOW.mode==='preview'?'preview':'replay',0,null,false,SHOW.mode==='preview'?SHOW.kind:null)});
 $('show').addEventListener('click',e=>{if(SHOW&&SHOW.jr&&SHOW.stage==='pre'&&!e.target.closest('button'))reveal()});
 function checkUnlock(e){
   if(S.seen==null){S.seen=earnedAt(Math.max(0,Math.min(Date.now(),SEEN_BASE)-S.start));save()}
@@ -2137,7 +2216,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostnam
     const snap=await r.get();
     const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
     ref=r;
-    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==3){v.seen=0;v.rv=3}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
+    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==4){v.seen=0;v.rv=4}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
     else if(S.updated)save();
   }catch(e){}
 })();
