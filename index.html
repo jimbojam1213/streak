@@ -730,7 +730,7 @@ if(S.spendM==null)S.spendM=2750;
 if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];if(!Array.isArray(S.log))S.log=[];if(S.limit==null)S.limit=2;
 function migrate(o){if(!o||o.cv===2)return false;if(o.seen!=null&&o.seen>0)o.seen=MS.indexOf(MSO[Math.min(o.seen,MSO.length)-1])+1;o.cv=2;return true}
 if(migrate(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-if(S.rv!==6){S.seen=0;S.rv=6;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.rv!==7){S.seen=0;S.rv=7;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let ref=null;
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref)ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}
@@ -2978,7 +2978,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostnam
     const snap=await r.get();
     const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
     ref=r;
-    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==6){v.seen=0;v.rv=6}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
+    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==7){v.seen=0;v.rv=7}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
     else if(S.updated)save();
   }catch(e){}
 })();
