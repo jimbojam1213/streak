@@ -1,13 +1,22 @@
 {
-  "name": "Days Sober",
-  "short_name": "Sober",
+  "name": "Days in Control",
+  "short_name": "In Control",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#07090b",
   "theme_color": "#07090b",
   "icons": [
-    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

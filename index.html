@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Days Sober</title>
+<title>Days in Control</title><link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="theme-color" content="#07090b" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Sober">
+<meta name="apple-mobile-web-app-title" content="In Control">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-512.png">
@@ -384,6 +384,28 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
 @media(prefers-reduced-motion:no-preference){.show.jr.pre .mys .aura{animation:auraP 2.6s ease-in-out infinite}.show.jr.pre .mys .mq{animation:mqF 3.4s ease-in-out infinite}}
 @keyframes auraP{0%,100%{opacity:.72;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes mqF{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* Drinks */
+.crave{position:relative;padding:0 16px}
+.crave svg{stroke-linejoin:round}
+.dct{position:absolute;top:-7px;right:-3px;min-width:26px;height:20px;padding:0 6px;border-radius:999px;background:#15171c;border:1px solid var(--line);color:var(--ink);font:800 11px/18px var(--round);font-style:normal;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.dct.full{background:#ff9f0a;border-color:#ff9f0a;color:#1a0d00}
+.card.dk{max-width:340px}
+.ddots{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:14px 0 2px;min-height:10px}
+.ddots i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.ddots i.f{background:#ff9f0a;box-shadow:0 0 10px -2px #ff9f0a}
+.ddots i.x{background:#ff6961;box-shadow:0 0 10px -2px #ff6961}
+.dprice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:4px 6px 4px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.dprice>span:first-child{color:var(--mute);font-size:15px}
+.rin{display:flex;align-items:center;gap:4px}
+.rin em{font-style:normal;color:var(--mute);font-weight:700}
+.rin input{width:96px;background:none;border:0;color:var(--ink);font:800 22px var(--round);text-align:right;padding:8px 8px 8px 0}
+.dwarn{margin:12px 0 0!important;color:#ff9b95!important;font-size:13px!important}
+.dlost{margin:14px auto 0;display:block;min-height:36px;padding:0 12px;background:none;color:#ff6961;font-size:14px;font-weight:600}
+.bktx{width:100%;height:96px;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);font:12px/1.35 ui-monospace,Menlo,monospace;resize:none;word-break:break-all}
+.it.ib{width:100%;background:none;color:var(--ink);text-align:left;font:inherit}
+.cd.drk{background:radial-gradient(circle at 35% 30%,#ffe3b3 0%,#ff9f0a 68%);color:#1a0d00;box-shadow:0 0 14px -4px #ff9f0a}
+.calk .k5{background:#ff9f0a}
 </style>
 </head>
 <body>
@@ -402,13 +424,13 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
       <span class="sr" id="srDays" aria-live="polite"></span>
     </div>
     <div class="dock frame">
-      <div class="timer" role="timer" aria-label="Time sober"><b id="kD">0</b><i>d</i><b id="kH">00</b><i>h</i><b id="kM">00</b><i>m</i><b id="kS">00</b><i>s</i></div>
+      <div class="timer" role="timer" aria-label="Time in control"><b id="kD">0</b><i>d</i><b id="kH">00</b><i>h</i><b id="kM">00</b><i>m</i><b id="kS">00</b><i>s</i></div>
       <p class="since" id="since"></p>
       <div class="prog"><img id="pFrom" alt=""><div class="bar"><i id="bar"></i></div><img id="pTo" alt=""></div>
       <p class="nextl" id="nextl"></p>
       <div class="dstats">
         <div><b id="tMoney">R0</b><span>not spent</span></div>
-        <div><b id="tUrge">0</b><span id="tUrgeL">cravings beaten</span></div>
+        <div><b id="tSober">0</b><span id="tSoberL">days sober</span></div>
       </div>
     </div>
   </section>
@@ -419,7 +441,9 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
       <div id="grid"></div>
       <div class="money frame"><span>Money not spent</span><b id="sMoney">R0</b><p id="sMoneySub"></p><div class="goal" id="goal" hidden><div class="gbar"><i id="gbar"></i></div><p id="gtx"></p></div></div>
       <div class="rows">
-        <div class="row"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><span>Hours sober</span><b id="sHours">0</b></div>
+        <div class="row"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><span>Hours in control</span><b id="sHours">0</b></div>
+        <div class="row"><span class="ic" style="--tc:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 3-6.4 6-10.6z"/></svg></span><span>Days sober</span><b id="sSober">0</b></div>
+        <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span>Spent on drinks</span><b id="sSpent">R0</b></div>
         <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span>Drinks skipped</span><b id="sDrinks">0</b></div>
         <div class="row"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg></span><span>Cravings beaten</span><b id="sUrges">0</b></div>
         <div class="row"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><span>Longest streak</span><b id="sBest">0 days</b></div>
@@ -430,14 +454,14 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
   <section class="pane" id="p-history">
     <header class="ph"><h1>History</h1></header>
     <div class="scroll">
-      <div class="hsum"><div class="frame"><b id="hBeat">0</b><span>beaten</span></div><div class="frame"><b id="hLog">0</b><span>logged</span></div><div class="frame"><b id="hRes">0</b><span>restarts</span></div></div>
+      <div class="hsum"><div class="frame"><b id="hBeat">0</b><span>beaten</span></div><div class="frame"><b id="hLog">0</b><span id="hLogL">drinks</span></div><div class="frame"><b id="hRes">0</b><span>restarts</span></div></div>
       <div class="cal frame">
         <div class="calh"><button id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="calT"></b><button id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="calw"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
         <div class="cald" id="calD"></div>
-        <div class="calk"><span><i class="k1"></i>Sober all day</span><span><i class="k2"></i>Part of the day</span><span><i class="k3"></i>Restart</span><span><i class="k4"></i>Craving beaten</span></div>
+        <div class="calk"><span><i class="k1"></i>Sober all day</span><span><i class="k2"></i>Part of the day</span><span><i class="k5"></i>Had a drink</span><span><i class="k3"></i>Restart</span><span><i class="k4"></i>Craving beaten</span></div>
       </div>
-      <div class="seg" id="seg"><i></i><button class="on" data-h="urges">Cravings</button><button data-h="streaks">Past streaks</button></div>
+      <div class="seg" id="seg"><i></i><button class="on" data-h="urges">Drinks and cravings</button><button data-h="streaks">Past streaks</button></div>
       <div class="list" id="hist"></div>
     </div>
   </section>
@@ -446,12 +470,13 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
     <header class="ph"><h1>Settings</h1></header>
     <div class="scroll">
       <div class="grp">
-        <label class="it"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lab">Last drink</span><input type="datetime-local" id="fStart"></label>
+        <label class="it"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lab">Counting since</span><input type="datetime-local" id="fStart"></label>
+        <label class="it"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span class="lab">Daily drink limit</span><input type="number" inputmode="numeric" id="fLimit" placeholder="0" min="0" max="30"></label>
         <label class="it"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M8 19V5h5a4 4 0 0 1 0 8H8M12.5 13l4.5 6"/></svg></span><span class="lab">Spend per month (R)</span><input type="number" inputmode="decimal" id="fSpend" placeholder="0"></label>
         <label class="it"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span class="lab">Drinks a week</span><input type="number" inputmode="numeric" id="fDrinks" placeholder="0"></label>
       </div>
-      <p class="foot">Changes save as you go.</p>
-      <p class="gh">Why you're stopping</p>
+      <p class="foot">Going over your daily limit restarts your days in control. A day runs from 6am to 6am, so a late night counts as one. Set it to 0 to restart on any drink. Changes save as you go.</p>
+      <p class="gh">Why you're doing this</p>
       <div class="grp"><textarea id="fWhy" placeholder="Something to read when it gets hard"></textarea></div>
       <p class="foot">Shows on the craving screen.</p>
       <p class="gh">Saving for</p>
@@ -461,10 +486,13 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
       </div>
       <p class="foot">The money you're not spending on drinks fills this up. Track it on the Coins tab.</p>
       <div class="grp" style="margin-top:22px"><label class="it"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="lab">Coin sounds</span><span class="sw"><input type="checkbox" id="fSound" role="switch" aria-label="Coin sounds"><i></i></span></label></div>
+      <p class="gh">Your data</p>
+      <div class="grp"><button class="it ib" id="bkCopy"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></span><span class="lab">Copy a backup</span></button><button class="it ib" id="bkLoad"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span><span class="lab">Restore a backup</span></button></div>
+      <p class="foot">Everything is saved on this phone only. Before you delete the app (to get a new icon, say), copy a backup and keep it in Notes. Then restore it in the new one.</p>
       <p class="gh">Watch a reveal</p>
       <div class="pvs" id="pvs"></div>
       <p class="foot">Every realm has 5 reveals made for it, and your coins move through them, a new one every 3 coins. Milestones get gold ones. Tap a realm to watch its next one. It won't open any of your coins.</p>
-      <div class="grp" style="margin-top:24px"><button class="reset" id="slipBtn"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>I had a drink</button></div>
+      <div class="grp" style="margin-top:24px"><button class="reset" id="slipBtn"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>I lost control</button></div>
       <p class="foot">Stopping after heavy drinking can cause withdrawal. If you get shaking, sweating, a racing heart or confusion, see a doctor.</p>
     </div>
   </section>
@@ -478,7 +506,7 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
   <button data-t="history" aria-label="History"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</button>
   <button data-t="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 </nav>
-<button class="crave" id="craveBtn" aria-label="I'm craving"><svg viewBox="0 0 24 24"><path d="M3 9.5c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/><path d="M3 15.5c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/></svg><span>Craving</span></button>
+<button class="crave" id="craveBtn" aria-label="Had a drink"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg><span>Had a drink</span><i class="dct" id="dCount" hidden></i></button>
 </div>
 
 <div class="over" id="crave" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="ow">
@@ -501,8 +529,25 @@ html.sc #stage .rays,html.sc #stage .halo,html.sc #stage .ped,html.sc #stage #re
 
 <div class="modal" id="slip"><div class="card" role="dialog" aria-modal="true">
   <h2>That's okay. Start again.</h2>
-  <p>One drink doesn't erase the days you did. This streak moves to History and the counter restarts from now.</p>
+  <p>One bad night doesn't erase the days you did. This streak moves to History and your days in control restart from now.</p>
   <div class="acts"><button class="ghostbtn" id="sNo">Cancel</button><button class="go danger" id="sYes">Restart from now</button></div>
+</div></div>
+
+<div class="modal" id="drink"><div class="card dk" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <h2 id="dTitle">Had a drink?</h2>
+  <p id="dSub"></p>
+  <div class="ddots" id="dDots" aria-hidden="true"></div>
+  <label class="dprice"><span>It cost</span><span class="rin"><em>R</em><input type="number" inputmode="decimal" id="dPrice" placeholder="0" min="0"></span></label>
+  <p class="dwarn" id="dWarn" hidden></p>
+  <div class="acts"><button class="ghostbtn" id="dAlt">Ride it out first</button><button class="go" id="dLog">Log it</button></div>
+  <button class="dlost" id="dLost">I lost control</button>
+</div></div>
+
+<div class="modal" id="bk"><div class="card" role="dialog" aria-modal="true" aria-labelledby="bkT">
+  <h2 id="bkT">Restore a backup</h2>
+  <p id="bkP">Paste the backup you copied. It replaces everything in the app on this phone.</p>
+  <textarea class="bktx" id="bkTx" placeholder="Paste your backup here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="acts"><button class="ghostbtn" id="bkNo">Cancel</button><button class="go" id="bkYes">Restore</button></div>
 </div></div>
 
 <div class="show" id="show" role="dialog" aria-modal="true" aria-labelledby="shName">
@@ -652,7 +697,7 @@ const FIRST=Date.parse('2026-12-01T19:00:00+02:00');
 let S={start:FIRST,spendM:2750,spend:0,drinks:0,why:'',goal:'',goalAmt:0,sound:true,streaks:[],urges:[],updated:0};
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.start)S=Object.assign(S,l)}catch(e){}
 if(S.spendM==null)S.spendM=2750;
-if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];
+if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];if(!Array.isArray(S.log))S.log=[];if(S.limit==null)S.limit=2;
 function migrate(o){if(!o||o.cv===2)return false;if(o.seen!=null&&o.seen>0)o.seen=MS.indexOf(MSO[Math.min(o.seen,MSO.length)-1])+1;o.cv=2;return true}
 if(migrate(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S.rv!==6){S.seen=0;S.rv=6;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -665,6 +710,13 @@ const earnedAt=el=>MS.filter(m=>el>=m*DAY).length;
 const p2=n=>String(n).padStart(2,'0');
 const dur=ms=>{const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return d?d+'d '+h+'h':h?h+'h '+m+'m':Math.max(1,m)+'m'};
 const rand=n=>'R'+Math.round(n).toLocaleString('en-ZA');
+// drinks: a drinking day runs 6am to 6am so a late night counts once
+const dday=t=>{const d=new Date(t-6*36e5);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+const inStreak=()=>S.log.filter(x=>x.t>=S.start);
+const dToday=()=>{const k=dday(Date.now());return inStreak().filter(x=>dday(x.t)===k)};
+const spentNow=()=>inStreak().reduce((a,x)=>a+(+x.p||0),0);
+// a day sober is a whole day of your streak with no drink in it
+const soberDays=()=>{const d=Math.floor(elNow()/DAY),bad=new Set();inStreak().forEach(x=>{const k=Math.floor((x.t-S.start)/DAY);if(k<d)bad.add(k)});return d-bad.size};
 const fmtDate=t=>new Date(t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const fmtDay=t=>new Date(t).toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'});
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -939,7 +991,7 @@ function drawFace(x,mode,t,days,back,info){
   if(lay==='halo'){x.lineWidth=s*.005*k;for(let q=0;q<12;q++){const a=q/12*6.283-Math.PI/2;x.beginPath();x.arc(c+Math.cos(a)*Rc*.58,c+Math.sin(a)*Rc*.58,Rc*.08,0,7);x.stroke()}}
   if(lay==='scene'){x.lineWidth=s*.007*k;x.beginPath();x.arc(c,c-Rc*.46,Rc*.155,0,7);x.stroke()}
   if(!back){
-    arcText(x,days===1?'DAY SOBER':'DAYS SOBER',c,c,ar,as,false);
+    arcText(x,days===1?'DAY IN CONTROL':'DAYS IN CONTROL',c,c,ar,as,false);
     arcText(x,D.motto||'ONE DAY AT A TIME',c,c,ar,as,true);
     if(t.motif)motifRing(x,c,ar,t,s*k);else{star(x,c-ar,c,s*.018*k);star(x,c+ar,c,s*.018*k)}
     const str=String(days);
@@ -951,7 +1003,7 @@ function drawFace(x,mode,t,days,back,info){
     arcText(x,t.realm?t.realm.toUpperCase()+' REALM':'KEEP GOING',c,c,ar,as,true);
     star(x,c-ar,c,s*.018*k);star(x,c+ar,c,s*.018*k);
     const dd=new Date(info&&info.date||S.start);
-    spaced(x,info&&info.lbl||'SOBER SINCE',c,c-s*.15*k,s*.042*k,'700',s*.012*k);
+    spaced(x,info&&info.lbl||'IN CONTROL SINCE',c,c-s*.15*k,s*.042*k,'700',s*.012*k);
     x.font='900 '+s*.17*k+'px '+SERIF;x.textAlign='center';x.textBaseline='middle';
     x.fillText(dd.getDate()+' '+dd.toLocaleString('en-ZA',{month:'short'}).toUpperCase().replace('.',''),c,c+s*.01*k);
     spaced(x,String(dd.getFullYear()),c,c+s*.15*k,s*.06*k,'700',s*.02*k);
@@ -2135,7 +2187,7 @@ function setTexts(i,anim){
   const kick=mode==='unlock'?(t.first?'New realm: '+t.realm:tot>1?'Coin '+pos+' of '+tot:'New coin unlocked'):mode==='preview'?(SHOW.v.tag?SHOW.v.tag+': ':'')+SHOW.v.name:mode==='replay'?'Coin unlocked':got?'Your coin':'Locked coin';
   $('shKick').innerHTML=anim?[...kick].map((c,k)=>'<span style="animation-delay:'+(80+k*28)+'ms">'+esc(c)+'</span>').join(''):esc(kick);
   $('shName').textContent=!got&&t.daily?'Mystery coin':t.n;
-  const sub=MSN[i-1]+' sober',m=sub.match(/^(\d+) ([a-z]+?)s? sober$/),lab=c=>c+' '+m[2]+(c===1?'':'s')+' sober';
+  const sub=MSN[i-1]+' in control',m=sub.match(/^(\d+) ([a-z]+?)s? in control$/),lab=c=>c+' '+m[2]+(c===1?'':'s')+' in control';
   if(anim&&m&&!reduce){const n=+m[1],t0=performance.now(),D=900;const step=tt=>{const p=Math.min(1,(tt-t0)/D);$('shSub').textContent=lab(Math.round(n*(1-Math.pow(1-p,3))));if(p<1&&SHOW)requestAnimationFrame(step)};$('shSub').textContent=lab(0);requestAnimationFrame(step)}
   else $('shSub').textContent=sub;
   $('shMeta').innerHTML=got?(mode==='unlock'&&tot>1&&!more?'<b>'+tot+' coins</b> added to your collection<span class="bat">'+SHOW.all.slice(-24).map(k=>'<img alt="" src="'+mini(k)+'">').join('')+'</span>':(t.realm?'<b>'+esc(t.realm)+'</b> realm, earned <b>':'Earned <b>')+esc(fmtDay(S.start+MS[i-1]*DAY))+'</b>'):'Unlocks in <b>'+esc(dur(MS[i-1]*DAY-el))+'</b>';
@@ -2162,7 +2214,7 @@ function openShow(i,mode,extra,queue,auto,anim){
     sh.classList.add('pre');
     const multi=!!(SHOW.q&&SHOW.q.length>1);sh.classList.toggle('multi',multi);
     if(multi){const sk=$('stk').children;sk[0].style.backgroundImage='url('+mysThumb(SHOW.q[1])+')';sk[1].style.backgroundImage=SHOW.q[2]?'url('+mysThumb(SHOW.q[2])+')':'none'}
-    $('shKick').textContent=mode==='replay'?'Replay':mode==='preview'?(v.tag?v.tag+': ':'')+v.name:multi?SHOW.q.length+' coins waiting':MSN[i-1]+' sober';
+    $('shKick').textContent=mode==='replay'?'Replay':mode==='preview'?(v.tag?v.tag+': ':'')+v.name:multi?SHOW.q.length+' coins waiting':MSN[i-1]+' in control';
     $('shName').textContent=mode==='replay'?MSN[i-1]+' coin':mode==='preview'?'Preview':'New coin';
     $('shSub').textContent=jr?v.line:'Tap the coin to break the seal';
     $('shMeta').textContent='';$('shGo').textContent=SHOW.auto?'Opening coins':multi?'Open all coins':'Reveal';$('shHint').style.visibility='hidden';$('shRp').hidden=true;
@@ -2228,7 +2280,7 @@ $('show').addEventListener('click',e=>{if(SHOW&&SHOW.jr&&SHOW.stage==='pre'&&!e.
 function checkUnlock(e){
   if(S.seen==null){S.seen=earnedAt(Math.max(0,Math.min(Date.now(),SEEN_BASE)-S.start));save()}
   if(e<S.seen){S.seen=e;save();return}
-  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')){
+  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')&&!$('drink').classList.contains('on')&&!$('bk').classList.contains('on')){
     const q=[];for(let k=S.seen+1;k<=e;k++)q.push(k);
     if(q.length>30){S.seen=e-30;save();q.splice(0,q.length-30)}
     openShow(q[0],'unlock',0,q)}
@@ -2382,12 +2434,12 @@ function renderCal(){
   $('calPrev').disabled=y<fm.getFullYear()||(y===fm.getFullYear()&&mo<=fm.getMonth());
   $('calNext').disabled=y>now.getFullYear()||(y===now.getFullYear()&&mo>=now.getMonth());
   const spans=S.streaks.map(s=>[s.start,s.end]).concat([[S.start,nowT]]),slips=new Set(S.streaks.map(s=>dkey(new Date(s.end)))),beat={};
-  S.urges.forEach(u=>{if(u.beat)beat[dkey(new Date(u.t))]=1});
+  S.urges.forEach(u=>{if(u.beat)beat[dkey(new Date(u.t))]=1});const drk=new Set(S.log.map(x=>dkey(new Date(x.t))));
   const lead=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
   let html='';for(let i=0;i<lead;i++)html+='<span></span>';
   for(let d=1;d<=days;d++){
     const ds=new Date(y,mo,d).getTime(),de=new Date(y,mo,d+1).getTime(),k=dkey(new Date(ds)),end=Math.min(de,nowT);let c='';
-    if(ds<nowT){if(slips.has(k))c='slip';else if(spans.some(([a,b])=>a<=ds&&b>=end))c='full';else if(spans.some(([a,b])=>a<end&&b>ds))c='part'}
+    if(ds<nowT){if(slips.has(k))c='slip';else if(drk.has(k))c='drk';else if(spans.some(([a,b])=>a<=ds&&b>=end))c='full';else if(spans.some(([a,b])=>a<end&&b>ds))c='part'}
     html+='<span class="cd'+(c?' '+c:'')+(k===tk?' today':'')+'">'+d+(beat[k]?'<em></em>':'')+'</span>';
   }
   $('calD').innerHTML=html;
@@ -2396,26 +2448,28 @@ $('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM
 $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()});
 let hTab='urges';
 function renderHist(){
-  $('hBeat').textContent=S.urges.filter(u=>u.beat).length;$('hLog').textContent=S.urges.length;$('hRes').textContent=S.streaks.length;
+  $('hBeat').textContent=S.urges.filter(u=>u.beat).length;$('hLog').textContent=S.log.length;$('hLogL').textContent=S.log.length===1?'drink':'drinks';$('hRes').textContent=S.streaks.length;
+  const dg={};S.log.forEach(x=>{const k=dday(x.t),g=dg[k]=dg[k]||{t:0,n:0,p:0};g.t=Math.max(g.t,x.t);g.n++;g.p+=(+x.p||0)});
+  const ev=S.urges.map(u=>({t:u.t,u})).concat(Object.values(dg).map(g=>({t:g.t,g}))).sort((a,b)=>b.t-a.t).slice(0,80);
   const items=hTab==='urges'
-    ?S.urges.slice().reverse().slice(0,60).map(u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat it':'Logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(fmtDate(u.t))+'</small></div>'})
+    ?ev.map(e=>e.g?'<div class="li"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><div class="tx"><b>'+e.g.n+(e.g.n===1?' drink':' drinks')+'</b><em>'+(e.g.p?rand(e.g.p)+' spent':'No price logged')+'</em></div><small>'+esc(fmtDay(e.t))+'</small></div>':(u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat it':'Logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(fmtDate(u.t))+'</small></div>'})(e.u))
     :S.streaks.slice().reverse().map(s=>'<div class="li"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div class="tx"><b>'+esc(dur(s.end-s.start))+'</b><em>'+esc(fmtDate(s.start))+' to '+esc(fmtDate(s.end))+'</em></div></div>');
-  $('hist').innerHTML=items.length?items.join(''):'<div class="li empty">'+(hTab==='urges'?'No cravings logged yet. When one hits, tap I\u2019m craving on Today.':'No past streaks. Keep it that way.')+'</div>';
+  $('hist').innerHTML=items.length?items.join(''):'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Drinks and cravings show up here. Tap Had a drink on Today to log one.':'No past streaks. Keep it that way.')+'</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hTab=b.dataset.h;$('seg').classList.toggle('r',hTab==='streaks');$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHist()});
 
 function fillForm(){
   const loc=new Date(S.start-new Date(S.start).getTimezoneOffset()*6e4).toISOString().slice(0,16);
-  $('fStart').value=loc;$('fSpend').value=S.spendM||'';$('fDrinks').value=S.drinks||'';$('fWhy').value=S.why||'';
-  $('fGoal').value=S.goal||'';$('fGoalAmt').value=S.goalAmt||'';$('fSound').checked=S.sound!==false;
+  $('fStart').value=loc;$('fStart').dataset.v=loc;$('fSpend').value=S.spendM||'';$('fDrinks').value=S.drinks||'';$('fWhy').value=S.why||'';
+  $('fGoal').value=S.goal||'';$('fGoalAmt').value=S.goalAmt||'';$('fSound').checked=S.sound!==false;$('fLimit').value=S.limit;
 }
 function applyForm(){
-  const t=new Date($('fStart').value).getTime();if(!isNaN(t)&&t<=Date.now())S.start=t;
+  if($('fStart').value!==$('fStart').dataset.v){const t=new Date($('fStart').value).getTime();if(!isNaN(t)&&t<=Date.now())S.start=t}
   S.spendM=Math.max(0,+$('fSpend').value||0);S.drinks=Math.max(0,+$('fDrinks').value||0);S.why=$('fWhy').value.trim();
-  S.goal=$('fGoal').value.trim().slice(0,40);S.goalAmt=Math.max(0,+$('fGoalAmt').value||0);
+  S.goal=$('fGoal').value.trim().slice(0,40);S.goalAmt=Math.max(0,+$('fGoalAmt').value||0);{const L=parseInt($('fLimit').value,10);if(!isNaN(L))S.limit=Math.max(0,Math.min(30,L))}
   save();render();toast('Saved');
 }
-['fStart','fSpend','fDrinks','fWhy','fGoal','fGoalAmt'].forEach(id=>$(id).addEventListener('change',applyForm));
+['fStart','fSpend','fDrinks','fWhy','fGoal','fGoalAmt','fLimit'].forEach(id=>$(id).addEventListener('change',applyForm));
 $('fSound').addEventListener('change',()=>{S.sound=$('fSound').checked;save();if(S.sound)ting(false);toast(S.sound?'Coin sounds on':'Coin sounds off')});
 
 let lastE=null;
@@ -2429,19 +2483,21 @@ function tick(){
   setNum('kD',String(d));setNum('kH',p2(h));setNum('kM',p2(m));setNum('kS',p2(s));
   if(e<MS.length){const nx=MS[e]*DAY,pv=e?MS[e-1]*DAY:0;$('bar').style.width=Math.min(100,(el-pv)/(nx-pv)*100).toFixed(2)+'%';$('nextl').innerHTML='<b>'+esc(T[e+1].daily?'Day '+MS[e]+' coin':T[e+1].n+' coin')+'</b> in '+esc(dur(nx-el))}
   else{$('bar').style.width='100%';$('nextl').textContent='Every coin earned'}
-  const mv=el/(30.44*DAY)*(+S.spendM||0),money=rand(mv);$('tMoney').textContent=money;if(performance.now()>countTo)$('sMoney').textContent=money;
+  const spent=spentNow(),mv=Math.max(0,el/(30.44*DAY)*(+S.spendM||0)-spent),money=rand(mv);$('tMoney').textContent=money;if(performance.now()>countTo)$('sMoney').textContent=money;
   if(+S.goalAmt>0){$('goal').hidden=false;const p=Math.min(1,mv/S.goalAmt);$('gbar').style.width=(p*100).toFixed(1)+'%';$('gtx').innerHTML=p>=1?'<strong>Goal reached.</strong> '+esc(S.goal||'Your goal')+' is covered.':'<strong>'+rand(mv)+'</strong> of '+rand(S.goalAmt)+(S.goal?' toward '+esc(S.goal):'')+' ('+Math.floor(p*100)+'%)'}else $('goal').hidden=true;
   $('sHours').textContent=Math.floor(el/36e5).toLocaleString('en-ZA');
-  const sd=$('sDrinks');sd.textContent=S.drinks?Math.floor(el/(7*DAY)*S.drinks).toLocaleString('en-ZA'):'Add in Settings';sd.className=S.drinks?'':'dim';
-  $('srDays').textContent=d+(d===1?' day':' days')+' sober';
+  const sd=$('sDrinks');sd.textContent=S.drinks?Math.max(0,Math.floor(el/(7*DAY)*S.drinks)-inStreak().length).toLocaleString('en-ZA'):'Add in Settings';sd.className=S.drinks?'':'dim';
+  const sb=soberDays();setNum('tSober',String(sb));$('tSoberL').textContent=sb===1?'day sober':'days sober';$('sSober').textContent=sb.toLocaleString('en-ZA');$('sSpent').textContent=rand(spent);
+  const dn=dToday().length,dc=$('dCount');dc.hidden=!dn;if(dn){dc.textContent=dn+'/'+S.limit;dc.classList.toggle('full',dn>=S.limit)}
+  $('srDays').textContent=d+(d===1?' day':' days')+' in control';
 }
 function render(){
   const d0=new Date(S.start);$('since').textContent='since '+d0.toLocaleDateString('en-ZA',{weekday:'short'})+' '+d0.getDate()+' '+d0.toLocaleDateString('en-ZA',{month:'short'})+', '+d0.toLocaleTimeString('en-ZA',{hour:'numeric',minute:'2-digit',hour12:true});
   const el=elNow(),beat=S.urges.filter(u=>u.beat).length;
-  $('sUrges').textContent=beat;$('tUrge').textContent=beat;$('tUrgeL').textContent=beat===1?'craving beaten':'cravings beaten';
+  $('sUrges').textContent=beat;
   const best=Math.floor(Math.max(el,...S.streaks.map(s=>s.end-s.start))/DAY);$('sBest').textContent=best+(best===1?' day':' days');
   const pd=Math.round((+S.spendM||0)/30.44);
-  $('sMoneySub').textContent=S.spendM?'About R'+pd+' a day. Keep going and that’s '+rand(S.spendM*12)+' a year.':'Add what you used to spend each month in Settings.';
+  const sp=spentNow();$('sMoneySub').textContent=(S.spendM?'About R'+pd+' a day. Keep going and that’s '+rand(S.spendM*12)+' a year.':'Add what you used to spend each month in Settings.')+(sp?' '+rand(sp)+' went on drinks and is taken off.':'');
   renderHist();renderCal();
   const ae=document.activeElement;if(!ae||!ae.closest||!ae.closest('#p-settings'))fillForm();
   tick();
@@ -2454,13 +2510,13 @@ $('lvls').innerHTML=[1,2,3,4,5].map(n=>'<button data-l="'+n+'">'+n+'</button>').
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;$('lvls').querySelectorAll('button').forEach(c=>c.classList.toggle('on',c===b))});
 function breathe(i){const ph=[['Breathe in',4000,1],['Hold',2000,1],['Breathe out',6000,.55]][i%3];$('bph').textContent=ph[0];const o=$('orb');o.style.transition='transform '+ph[1]+'ms ease-in-out';o.style.transform='scale('+ph[2]+')';bT=setTimeout(()=>breathe(i+1),ph[1])}
 function cTick(){const r=Math.max(0,cEnd-Date.now());$('cLeft').textContent=r?Math.floor(r/6e4)+':'+p2(Math.floor(r%6e4/1e3))+' left':'15 minutes done. You rode it out.';$('cRing').style.strokeDashoffset=String(100-r/TOTAL*100);if(!r)clearInterval(cT)}
-$('craveBtn').addEventListener('click',()=>{
+function openCrave(){
   lvl=0;$('cNote').value='';$('lvls').querySelectorAll('button').forEach(c=>c.classList.remove('on'));
   $('cWhy').textContent=S.why?'“'+S.why+'”':'';
   cEnd=Date.now()+TOTAL;clearInterval(cT);cT=setInterval(cTick,1000);cTick();
   const o=$('orb');o.style.transition='none';o.style.transform='scale(.55)';
   $('crave').classList.add('on');clearTimeout(bT);requestAnimationFrame(()=>requestAnimationFrame(()=>breathe(0)));
-});
+}
 function closeCrave(beat){
   clearInterval(cT);clearTimeout(bT);
   if(beat||lvl||$('cNote').value.trim()){S.urges.push({t:Date.now(),lvl,note:$('cNote').value.trim().slice(0,140),beat:!!beat});save();render()}
@@ -2471,10 +2527,47 @@ $('cBeat').addEventListener('click',()=>closeCrave(true));
 $('cClose').addEventListener('click',()=>closeCrave(false));
 
 $('slipBtn').addEventListener('click',()=>$('slip').classList.add('on'));
+let dState=0;
+function dDraw(){
+  const td=dToday(),n=td.length,L=+S.limit||0,over=n+1>L,spent=td.reduce((a,x)=>a+(+x.p||0),0),dots=L?Math.min(12,Math.max(L,n+(over?1:0))):0;
+  $('dTitle').textContent=dState?'Logged':'Had a drink?';
+  $('dSub').textContent=L?n+' of '+L+' today'+(spent?', '+rand(spent)+' so far':''):'Your limit is no drinks.';
+  $('dDots').innerHTML=Array.from({length:dots},(_,k)=>'<i class="'+(k<n?'f':k===n&&over&&L?'x':'')+'"></i>').join('');
+  const w=$('dWarn');w.hidden=!over;w.textContent=L?'That one is over your limit of '+L+', so logging it restarts your days in control.':'Logging it restarts your days in control.';
+  const b=$('dLog');b.textContent=over?'Log it and restart':dState?'Another one':'Log it';b.classList.toggle('danger',over);
+  $('dAlt').textContent=dState?'Done':'Ride it out first';
+}
+function openDrink(){dState=0;$('dPrice').value=S.lastP||'';dDraw();$('drink').classList.add('on')}
+function closeDrink(){$('drink').classList.remove('on')}
+function restartAt(n){if(n-S.start>6e4)S.streaks.push({start:S.start,end:n});S.start=n;save();fillForm();lastE=null;render();go('today');toast('Counter restarted');if(G&&!reduce){G.drop=1;G.rotY-=Math.PI*4}}
+$('craveBtn').addEventListener('click',openDrink);
+$('dAlt').addEventListener('click',()=>{closeDrink();if(!dState)openCrave()});
+$('dLost').addEventListener('click',()=>{closeDrink();$('slip').classList.add('on')});
+$('drink').addEventListener('click',e=>{if(e.target===$('drink'))closeDrink()});
+$('dLog').addEventListener('click',()=>{
+  const p=Math.max(0,Math.round((+$('dPrice').value||0)*100)/100),n=Date.now(),over=dToday().length+1>(+S.limit||0);
+  S.lastP=p;S.log.push({t:n,p});if(S.log.length>3000)S.log=S.log.slice(-3000);
+  if(over){closeDrink();restartAt(n+1);return}
+  dState=1;save();render();dDraw();
+});
+const BKP='DIC1:';
+$('bkCopy').addEventListener('click',()=>{const code=BKP+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  const show=()=>{$('bkT').textContent='Your backup';$('bkP').textContent='Copy all of this and keep it in Notes.';$('bkTx').value=code;$('bkYes').hidden=true;$('bkNo').textContent='Done';$('bk').classList.add('on');setTimeout(()=>{$('bkTx').focus();$('bkTx').select()},60)};
+  try{navigator.clipboard.writeText(code).then(()=>toast('Backup copied. Keep it in Notes.')).catch(show)}catch(e){show()}});
+$('bkLoad').addEventListener('click',()=>{$('bkT').textContent='Restore a backup';$('bkP').textContent='Paste the backup you copied. It replaces everything in the app on this phone.';$('bkTx').value='';$('bkYes').hidden=false;$('bkNo').textContent='Cancel';$('bk').classList.add('on')});
+$('bkNo').addEventListener('click',()=>$('bk').classList.remove('on'));
+$('bk').addEventListener('click',e=>{if(e.target===$('bk'))$('bk').classList.remove('on')});
+$('bkYes').addEventListener('click',()=>{
+  try{let t=$('bkTx').value.trim();if(t.indexOf(BKP)===0)t=t.slice(BKP.length);const v=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))));
+    if(!v||typeof v.start!=='number')throw 0;
+    S=Object.assign({start:FIRST,spendM:2750,spend:0,drinks:0,why:'',goal:'',goalAmt:0,sound:true,streaks:[],urges:[],log:[],limit:2,updated:0},v);
+    ['urges','streaks','log'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});save();fillForm();lastE=null;render();$('bk').classList.remove('on');toast('Backup restored')}
+  catch(e){toast('That backup didn\u2019t work. Copy it again and paste the whole thing.')}
+});
 $('sNo').addEventListener('click',()=>$('slip').classList.remove('on'));
 $('slip').addEventListener('click',e=>{if(e.target===$('slip'))$('slip').classList.remove('on')});
-$('sYes').addEventListener('click',()=>{const n=Date.now();if(n-S.start>6e4)S.streaks.push({start:S.start,end:n});S.start=n;save();fillForm();lastE=null;render();$('slip').classList.remove('on');go('today');toast('Counter restarted');if(G&&!reduce){G.drop=1;G.rotY-=Math.PI*4}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(SHOW){const s=SHOW.stage;if(s==='pre')reveal();else if(s==='charge'||s==='hold'||s==='climax'){}else if(SHOW.mode==='unlock'){if(SHOW.q&&SHOW.q.length>1){if(!SHOW.auto)nextCoin()}else claim()}else closeShow(false);return}if($('crave').classList.contains('on'))closeCrave(false);$('slip').classList.remove('on')}});
+$('sYes').addEventListener('click',()=>{$('slip').classList.remove('on');restartAt(Date.now())});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(SHOW){const s=SHOW.stage;if(s==='pre')reveal();else if(s==='charge'||s==='hold'||s==='climax'){}else if(SHOW.mode==='unlock'){if(SHOW.q&&SHOW.q.length>1){if(!SHOW.auto)nextCoin()}else claim()}else closeShow(false);return}if($('crave').classList.contains('on'))closeCrave(false);$('slip').classList.remove('on');closeDrink();$('bk').classList.remove('on')}});
 
 /* ---------- Feel like an app: no pinch zoom ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
