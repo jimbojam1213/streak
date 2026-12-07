@@ -441,6 +441,57 @@ html.obar .tbfix{display:block}
 .show:not(.pre) #shAll{display:none}
 @media(prefers-reduced-motion:no-preference){.show.jr.pre .mys{animation:mysBeat 1.5s ease-in-out infinite}}
 @keyframes mysBeat{0%,40%,100%{scale:1}8%{scale:1.05}16%{scale:1}24%{scale:1.03}}
+
+/* v30: Tonight */
+.crave{display:none!important}
+nav{flex:1 1 auto;max-width:440px}
+.dstats{grid-template-columns:repeat(3,1fr)}
+.dstats b{font-size:20px}
+.dstats span{font-size:11.5px}
+.tonight{margin-top:10px;padding:11px 11px 12px}
+.tnh{display:flex;align-items:center;gap:8px;padding:1px 3px 10px 5px}
+.tnh b{flex:0 0 auto;font:800 15px/1.2 var(--round)}
+.tnh span{flex:0 1 auto;min-width:0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnundo{flex:0 0 auto;background:none;font-size:13px;font-weight:700;color:var(--ac);padding:4px 2px}
+.tnride{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:12.5px;font-weight:650;color:var(--ink);transition:transform .15s ease}
+.tnride svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tnride:active{transform:scale(.95)}
+.tng{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 4px 9px;border-radius:17px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:650;line-height:1.18;text-align:center;transition:transform .15s ease,background .25s,opacity .25s,color .25s}
+.tn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tn:active{transform:scale(.94)}
+.tnd{background:linear-gradient(180deg,#ffffff,var(--ac));color:#0b0d10;border-color:transparent;box-shadow:0 12px 26px -14px var(--ac)}
+.tonight.stopped .tnd{background:rgba(255,255,255,.07);color:var(--ink);border-color:var(--line);box-shadow:none}
+.tn i{position:absolute;top:6px;right:6px;font:800 10.5px/1.5 var(--round);font-style:normal;padding:0 5px;border-radius:999px;background:rgba(0,0,0,.2)}
+.tonight.stopped .tn i{background:rgba(255,255,255,.12)}
+.tn i.full{background:#ff453a;color:#fff}
+.tn i.pop{animation:tnpop .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tnpop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tn:disabled{opacity:.4}
+.tnt.done{color:#30d158;background:rgba(48,209,88,.12);border-color:rgba(48,209,88,.38);opacity:1}
+.tnl{color:#ff7a72}
+.cd.stp{box-shadow:inset 0 0 0 2px #30d158}
+.calk .k6{box-shadow:inset 0 0 0 2px #30d158}
+#drink .dprice{display:none}
+.bychips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--ac);color:#0b0d10;border-color:transparent}
+.byrow{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:15px}
+.step{display:inline-flex;align-items:center;gap:14px}
+.step button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);font-size:21px;font-weight:600;color:var(--ink)}
+.step b{min-width:28px;text-align:center;font:800 21px var(--round)}
+.byper{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--mute)}
+.lostbtn{color:#ff7a72}
+.mcacts{flex-direction:column;gap:10px}
+.mcacts button{width:100%}
+.mclater{display:block;margin:12px auto 0;padding:6px 10px;background:none;font-size:14px;color:var(--mute)}
+.li .tx em.nl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li b .stp{margin-left:8px;font-size:11px;font-weight:700;color:#30d158;padding:1px 7px;border-radius:999px;background:rgba(48,209,88,.14);vertical-align:1px;white-space:nowrap}
+.li b .stp.ok{color:var(--ink);background:rgba(255,255,255,.1)}
+.li b .stp.lost{color:#ff7a72;background:rgba(255,69,58,.14)}
+@media(max-width:380px){.tnride svg{display:none}.tnride{padding:5px 11px}.tnh{gap:7px}}
+@media(max-height:720px){.dstats b{font-size:18px}.tonight{margin-top:8px;padding:9px 9px 10px}.tnh{padding-bottom:8px}.tn{min-height:66px;padding:8px 3px 7px;gap:4px}.tn svg{width:22px;height:22px}}
+@media(max-height:620px){.tn svg{display:none}.tn{min-height:48px}}
 </style>
 </head>
 <body>
@@ -466,6 +517,16 @@ html.obar .tbfix{display:block}
       <div class="dstats">
         <div><b id="tMoney">R0</b><span>not spent</span></div>
         <div><b id="tSober">0</b><span id="tSoberL">days sober</span></div>
+        <div><b id="tStop">0</b><span>stopped in time</span></div>
+      </div>
+    </div>
+    <div class="tonight frame" id="tonight">
+      <div class="tnh"><b>Tonight</b><span id="tnStat">No drinks yet</span><button class="tnundo" id="tnUndo" hidden>Undo</button><button class="tnride" id="tnRide"><svg viewBox="0 0 24 24"><path d="M2.5 13.5c1.6-2.6 3.2-2.6 4.75 0s3.15 2.6 4.75 0 3.15-2.6 4.75 0 3.15 2.6 4.75 0"/></svg>Ride it out</button></div>
+      <div class="tng">
+        <button class="tn tnd" id="tnDrink"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg><span>Had a drink</span><i id="tnDrinkC" hidden></i></button>
+        <button class="tn" id="tnBuy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Bought drinks</span></button>
+        <button class="tn tnt" id="tnTipsy" disabled><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>I'm tipsy, stopping</span></button>
+        <button class="tn tnl" id="tnLost"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>I lost control</span></button>
       </div>
     </div>
   </section>
@@ -478,6 +539,7 @@ html.obar .tbfix{display:block}
       <div class="rows">
         <div class="row"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><span>Hours in control</span><b id="sHours">0</b></div>
         <div class="row"><span class="ic" style="--tc:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 3-6.4 6-10.6z"/></svg></span><span>Days sober</span><b id="sSober">0</b></div>
+        <div class="row"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span>Nights stopped in time</span><b id="sStop">0</b></div>
         <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span>Spent on drinks</span><b id="sSpent">R0</b></div>
         <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span>Drinks skipped</span><b id="sDrinks">0</b></div>
         <div class="row"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg></span><span>Cravings beaten</span><b id="sUrges">0</b></div>
@@ -494,7 +556,7 @@ html.obar .tbfix{display:block}
         <div class="calh"><button id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="calT"></b><button id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="calw"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
         <div class="cald" id="calD"></div>
-        <div class="calk"><span><i class="k1"></i>Sober all day</span><span><i class="k2"></i>Part of the day</span><span><i class="k5"></i>Had a drink</span><span><i class="k3"></i>Restart</span><span><i class="k4"></i>Craving beaten</span></div>
+        <div class="calk"><span><i class="k1"></i>Sober all day</span><span><i class="k2"></i>Part of the day</span><span><i class="k5"></i>Had a drink</span><span><i class="k6"></i>Stopped in time</span><span><i class="k3"></i>Restart</span><span><i class="k4"></i>Craving beaten</span></div>
       </div>
       <div class="seg" id="seg"><i></i><button class="on" data-h="urges">Drinks and cravings</button><button data-h="streaks">Past streaks</button></div>
       <div class="list" id="hist"></div>
@@ -562,7 +624,7 @@ html.obar .tbfix{display:block}
 
 <div class="modal" id="slip"><div class="card" role="dialog" aria-modal="true">
   <h2>That's okay. Start again.</h2>
-  <p>One bad night doesn't erase the days you did. This streak moves to History and your days in control restart from now.</p>
+  <p id="slipP">One bad night doesn't erase the days you did. This streak moves to History and your days in control restart from now.</p>
   <div class="acts"><button class="ghostbtn" id="sNo">Cancel</button><button class="go danger" id="sYes">Restart from now</button></div>
 </div></div>
 
@@ -574,6 +636,22 @@ html.obar .tbfix{display:block}
   <p class="dwarn" id="dWarn" hidden></p>
   <div class="acts"><button class="ghostbtn" id="dAlt">Ride it out first</button><button class="go" id="dLog">Log it</button></div>
   <button class="dlost" id="dLost">I lost control</button>
+</div></div>
+
+<div class="modal" id="buy"><div class="card" role="dialog" aria-modal="true" aria-labelledby="byT">
+  <h2 id="byT">What did you buy?</h2>
+  <div class="bychips" id="byChips"></div>
+  <div class="byrow"><span>Drinks in it</span><span class="step"><button id="byMinus" aria-label="Fewer drinks">−</button><b id="byN">6</b><button id="byPlus" aria-label="More drinks">+</button></span></div>
+  <label class="dprice"><span>It cost</span><span class="rin"><em>R</em><input type="number" inputmode="decimal" id="byP" placeholder="0" min="0"></span></label>
+  <p class="byper" id="byPer"></p>
+  <div class="acts"><button class="ghostbtn" id="byNo">Cancel</button><button class="go" id="byYes">Save</button></div>
+</div></div>
+
+<div class="modal" id="mchk"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mcT">
+  <h2 id="mcT">How did last night end?</h2>
+  <p id="mcP"></p>
+  <div class="acts mcacts"><button class="go" id="mcOk">Stayed in control</button><button class="ghostbtn lostbtn" id="mcLost">I lost control</button></div>
+  <button class="mclater" id="mcLater">Ask me later</button>
 </div></div>
 
 <div class="modal" id="bk"><div class="card" role="dialog" aria-modal="true" aria-labelledby="bkT">
@@ -730,7 +808,7 @@ const FIRST=Date.parse('2026-12-01T19:00:00+02:00');
 let S={start:FIRST,spendM:2750,spend:0,drinks:0,why:'',goal:'',goalAmt:0,sound:true,streaks:[],urges:[],updated:0};
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.start)S=Object.assign(S,l)}catch(e){}
 if(S.spendM==null)S.spendM=2750;
-if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];if(!Array.isArray(S.log))S.log=[];if(S.limit==null)S.limit=2;
+if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];if(!Array.isArray(S.log))S.log=[];if(S.limit==null)S.limit=2;if(!Array.isArray(S.buy))S.buy=[];if(!Array.isArray(S.tip))S.tip=[];if(!S.chk||typeof S.chk!=='object')S.chk={};
 function migrate(o){if(!o||o.cv===2)return false;if(o.seen!=null&&o.seen>0)o.seen=MS.indexOf(MSO[Math.min(o.seen,MSO.length)-1])+1;o.cv=2;return true}
 if(migrate(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(S.rv!==9){S.seen=0;S.rv=9;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -747,7 +825,7 @@ const rand=n=>'R'+Math.round(n).toLocaleString('en-ZA');
 const dday=t=>{const d=new Date(t-6*36e5);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
 const inStreak=()=>S.log.filter(x=>x.t>=S.start);
 const dToday=()=>{const k=dday(Date.now());return inStreak().filter(x=>dday(x.t)===k)};
-const spentNow=()=>inStreak().reduce((a,x)=>a+(+x.p||0),0);
+const spentNow=()=>inStreak().reduce((a,x)=>a+(+x.p||0),0)+(S.buy||[]).filter(x=>x.t>=S.start).reduce((a,x)=>a+(+x.p||0),0);
 // a day sober is a whole day of your streak with no drink in it
 const soberDays=()=>{const d=Math.floor(elNow()/DAY),bad=new Set();inStreak().forEach(x=>{const k=Math.floor((x.t-S.start)/DAY);if(k<d)bad.add(k)});return d-bad.size};
 const fmtDate=t=>new Date(t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -2752,7 +2830,7 @@ function closeShow(claim){
   const was=SHOW;SHOW=null;$('show').classList.remove('on','pre','play','charge','hold','boom','claiming','gl','multi','jr','sc');$('shGo').classList.remove('skip');
   dropShell();if(G){rvOff();G.coin.visible=true;G.popT=0}rvAudioOff();glowC.style.opacity='0';
   if(was.got){const st=$('stage'),ref=$('coin2d');st.insertBefore($('refl'),ref);st.insertBefore($('coin3d'),ref)}
-  curTier=-1;faceKey='';sizeStage();tick();
+  curTier=-1;faceKey='';sizeStage();tick();setTimeout(mcCheck,1800);
   if(claim){go('today');if(G&&!reduce){G.drop=1;G.rotY-=Math.PI*4}setTimeout(()=>{const r=$('stage').getBoundingClientRect(),c=[r.left+r.width/2,r.top+(LY.yc||r.height*.4)];if(!reduce){sparks(c[0],c[1],120);burst(c[0],c[1],120)}},650)}
 }
 $('shGo').addEventListener('click',()=>{if(!SHOW)return;const s=SHOW.stage;
@@ -2767,7 +2845,7 @@ $('show').addEventListener('click',e=>{if(SHOW&&SHOW.jr&&SHOW.stage==='pre'&&!e.
 function checkUnlock(e){
   if(S.seen==null){S.seen=earnedAt(Math.max(0,Math.min(Date.now(),SEEN_BASE)-S.start));save()}
   if(e<S.seen){S.seen=e;save();return}
-  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')&&!$('drink').classList.contains('on')&&!$('bk').classList.contains('on')){
+  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')&&!$('drink').classList.contains('on')&&!$('bk').classList.contains('on')&&!$('buy').classList.contains('on')&&!$('mchk').classList.contains('on')){
     const q=[];for(let k=S.seen+1;k<=e;k++)q.push(k);
     if(q.length>30){S.seen=e-30;save();q.splice(0,q.length-30)}
     openShow(q[0],'unlock',0,q)}
@@ -2905,7 +2983,7 @@ const thumbs={};
 function mysMini(i){const k='q'+i+fontReady;if(thumbs[k])return thumbs[k];const cv=document.createElement('canvas');cv.width=cv.height=72;coin2D(cv.getContext('2d'),72,T[i],'?',true);return thumbs[k]=cv.toDataURL()}
 function mini(i){const k='m'+i+fontReady;if(thumbs[k])return thumbs[k];const cv=document.createElement('canvas');cv.width=cv.height=72;coin2D(cv.getContext('2d'),72,T[i],'',false);return thumbs[k]=cv.toDataURL()}
 let countTo=0;
-function countUp(){if(reduce)return;const v=elNow()/(30.44*DAY)*(+S.spendM||0),t0=performance.now(),D=800;countTo=t0+D;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);$('sMoney').textContent=rand(v*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function countUp(){if(reduce)return;const v=Math.max(0,elNow()/(30.44*DAY)*(+S.spendM||0)-spentNow()),t0=performance.now(),D=800;countTo=t0+D;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);$('sMoney').textContent=rand(v*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function thumb(i,locked){const k=i+(locked?'L':'')+fontReady;if(thumbs[k])return thumbs[k];const cv=document.createElement('canvas');cv.width=cv.height=184;coin2D(cv.getContext('2d'),184,T[i+1],String(MS[i]),locked);return thumbs[k]=cv.toDataURL()}
 let RSEL=null;
 function renderGrid(){
@@ -2935,14 +3013,14 @@ function renderCal(){
   const fm=new Date(Math.min(S.start,...S.streaks.map(s=>s.start)));
   $('calPrev').disabled=y<fm.getFullYear()||(y===fm.getFullYear()&&mo<=fm.getMonth());
   $('calNext').disabled=y>now.getFullYear()||(y===now.getFullYear()&&mo>=now.getMonth());
-  const spans=S.streaks.map(s=>[s.start,s.end]).concat([[S.start,nowT]]),slips=new Set(S.streaks.map(s=>dkey(new Date(s.end)))),beat={};
-  S.urges.forEach(u=>{if(u.beat)beat[dkey(new Date(u.t))]=1});const drk=new Set(S.log.map(x=>dkey(new Date(x.t))));
+  const spans=S.streaks.map(s=>[s.start,s.end]).concat([[S.start,nowT]]),slips=new Set(S.streaks.map(s=>dday(s.end))),beat={};
+  S.urges.forEach(u=>{if(u.beat)beat[dkey(new Date(u.t))]=1});const drk=new Set(S.log.map(x=>dday(x.t))),stp=new Set(Object.keys(S.chk||{}).filter(k=>S.chk[k]==='ok'&&(S.tip||[]).some(x=>dday(x.t)===k)));
   const lead=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
   let html='';for(let i=0;i<lead;i++)html+='<span></span>';
   for(let d=1;d<=days;d++){
     const ds=new Date(y,mo,d).getTime(),de=new Date(y,mo,d+1).getTime(),k=dkey(new Date(ds)),end=Math.min(de,nowT);let c='';
     if(ds<nowT){if(slips.has(k))c='slip';else if(drk.has(k))c='drk';else if(spans.some(([a,b])=>a<=ds&&b>=end))c='full';else if(spans.some(([a,b])=>a<end&&b>ds))c='part'}
-    html+='<span class="cd'+(c?' '+c:'')+(k===tk?' today':'')+'">'+d+(beat[k]?'<em></em>':'')+'</span>';
+    html+='<span class="cd'+(c?' '+c:'')+(stp.has(k)?' stp':'')+(k===tk?' today':'')+'">'+d+(beat[k]?'<em></em>':'')+'</span>';
   }
   $('calD').innerHTML=html;
 }
@@ -2951,12 +3029,12 @@ $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM
 let hTab='urges';
 function renderHist(){
   $('hBeat').textContent=S.urges.filter(u=>u.beat).length;$('hLog').textContent=S.log.length;$('hLogL').textContent=S.log.length===1?'drink':'drinks';$('hRes').textContent=S.streaks.length;
-  const dg={};S.log.forEach(x=>{const k=dday(x.t),g=dg[k]=dg[k]||{t:0,n:0,p:0};g.t=Math.max(g.t,x.t);g.n++;g.p+=(+x.p||0)});
-  const ev=S.urges.map(u=>({t:u.t,u})).concat(Object.values(dg).map(g=>({t:g.t,g}))).sort((a,b)=>b.t-a.t).slice(0,80);
+  const urgeLi=u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat it':'Logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(fmtDate(u.t))+'</small></div>'};
+  const ev=S.urges.map(u=>({t:u.t,u})).concat(histNights().map(g=>({t:g.t,g}))).sort((a,b)=>b.t-a.t).slice(0,80);
   const items=hTab==='urges'
-    ?ev.map(e=>e.g?'<div class="li"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><div class="tx"><b>'+e.g.n+(e.g.n===1?' drink':' drinks')+'</b><em>'+(e.g.p?rand(e.g.p)+' spent':'No price logged')+'</em></div><small>'+esc(fmtDay(e.t))+'</small></div>':(u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat it':'Logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(fmtDate(u.t))+'</small></div>'})(e.u))
+    ?ev.map(e=>e.g?nightLi(e.g):urgeLi(e.u))
     :S.streaks.slice().reverse().map(s=>'<div class="li"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div class="tx"><b>'+esc(dur(s.end-s.start))+'</b><em>'+esc(fmtDate(s.start))+' to '+esc(fmtDate(s.end))+'</em></div></div>');
-  $('hist').innerHTML=items.length?items.join(''):'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Drinks and cravings show up here. Tap Had a drink on Today to log one.':'No past streaks. Keep it that way.')+'</div>';
+  $('hist').innerHTML=items.length?items.join(''):'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Nights you drink show up here. Use the Tonight buttons on Today to log them.':'No past streaks. Keep it that way.')+'</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hTab=b.dataset.h;$('seg').classList.toggle('r',hTab==='streaks');$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHist()});
 
@@ -2992,6 +3070,7 @@ function tick(){
   const sb=soberDays();setNum('tSober',String(sb));$('tSoberL').textContent=sb===1?'day sober':'days sober';$('sSober').textContent=sb.toLocaleString('en-ZA');$('sSpent').textContent=rand(spent);
   const dn=dToday().length,dc=$('dCount');dc.hidden=!dn;if(dn){dc.textContent=dn+'/'+S.limit;dc.classList.toggle('full',dn>=S.limit)}
   $('srDays').textContent=d+(d===1?' day':' days')+' in control';
+  renderTonight();if(!mcAsked&&Date.now()-mcLast>4000){mcLast=Date.now();setTimeout(mcCheck,0)}
 }
 function render(){
   const d0=new Date(S.start);$('since').textContent='since '+d0.toLocaleDateString('en-ZA',{weekday:'short'})+' '+d0.getDate()+' '+d0.toLocaleDateString('en-ZA',{month:'short'})+', '+d0.toLocaleTimeString('en-ZA',{hour:'numeric',minute:'2-digit',hour12:true});
@@ -3028,30 +3107,110 @@ function closeCrave(beat){
 $('cBeat').addEventListener('click',()=>closeCrave(true));
 $('cClose').addEventListener('click',()=>closeCrave(false));
 
-$('slipBtn').addEventListener('click',()=>$('slip').classList.add('on'));
+$('slipBtn').addEventListener('click',()=>slipOpen());
 let dState=0;
 function dDraw(){
-  const td=dToday(),n=td.length,L=+S.limit||0,over=n+1>L,spent=td.reduce((a,x)=>a+(+x.p||0),0),dots=L?Math.min(12,Math.max(L,n+(over?1:0))):0;
+  const td=dToday(),n=td.length,L=+S.limit||0,over=n+1>L,spent=td.reduce((a,x)=>a+(+x.p||0),0)||Math.round(n*perDrink()),dots=L?Math.min(12,Math.max(L,n+(over?1:0))):0;
   $('dTitle').textContent=dState?'Logged':'Had a drink?';
-  $('dSub').textContent=L?n+' of '+L+' today'+(spent?', '+rand(spent)+' so far':''):'Your limit is no drinks.';
+  $('dSub').textContent=L?n+' of '+L+' tonight'+(spent?', about '+rand(spent)+' so far':''):'Your limit is no drinks.';
   $('dDots').innerHTML=Array.from({length:dots},(_,k)=>'<i class="'+(k<n?'f':k===n&&over&&L?'x':'')+'"></i>').join('');
   const w=$('dWarn');w.hidden=!over;w.textContent=L?'That one is over your limit of '+L+', so logging it restarts your days in control.':'Logging it restarts your days in control.';
   const b=$('dLog');b.textContent=over?'Log it and restart':dState?'Another one':'Log it';b.classList.toggle('danger',over);
   $('dAlt').textContent=dState?'Done':'Ride it out first';
 }
-function openDrink(){dState=0;$('dPrice').value=S.lastP||'';dDraw();$('drink').classList.add('on')}
+function openDrink(){dState=0;$('dPrice').value='';dDraw();$('drink').classList.add('on')}
 function closeDrink(){$('drink').classList.remove('on')}
 function restartAt(n){if(n-S.start>6e4)S.streaks.push({start:S.start,end:n});S.start=n;save();fillForm();lastE=null;render();go('today');toast('Counter restarted');if(G&&!reduce){G.drop=1;G.rotY-=Math.PI*4}}
 $('craveBtn').addEventListener('click',openDrink);
 $('dAlt').addEventListener('click',()=>{closeDrink();if(!dState)openCrave()});
-$('dLost').addEventListener('click',()=>{closeDrink();$('slip').classList.add('on')});
+$('dLost').addEventListener('click',()=>{closeDrink();slipOpen()});
 $('drink').addEventListener('click',e=>{if(e.target===$('drink'))closeDrink()});
 $('dLog').addEventListener('click',()=>{
   const p=Math.max(0,Math.round((+$('dPrice').value||0)*100)/100),n=Date.now(),over=dToday().length+1>(+S.limit||0);
-  S.lastP=p;S.log.push({t:n,p});if(S.log.length>3000)S.log=S.log.slice(-3000);
+  S.lastP=p;S.log.push(tipTonight()?{t:n,p,a:1}:{t:n,p});if(S.log.length>3000)S.log=S.log.slice(-3000);
   if(over){closeDrink();restartAt(n+1);return}
   dState=1;save();render();dDraw();
 });
+
+/* ---------- Tonight ----------
+   Drinks are one tap. What you buy is logged on its own, so money spent is what you actually paid.
+   "I'm tipsy, stopping" marks the time you called it. The morning after a night you drank, the app asks how it
+   ended; nights you stopped while tipsy and stayed in control count as stopped in time. */
+const BUYK={six:{l:'6-pack',n:6},twelve:{l:'12-pack',n:12},bottle:{l:'Bottle of liquor',n:15},wine:{l:'Bottle of wine',n:5},mixer:{l:'Mixer',n:0},bar:{l:'Drink at a bar',n:1},other:{l:'Something else',n:1}};
+const hm=t=>new Date(t).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'});
+const capf=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function tnFix(){if(!Array.isArray(S.buy))S.buy=[];if(!Array.isArray(S.tip))S.tip=[];if(!S.chk||typeof S.chk!=='object')S.chk={}}
+// roughly what one drink costs you, from what you bought in the last two months (mixers included)
+const perDrink=()=>{const c=Date.now()-60*DAY,b=S.buy.filter(x=>x.t>=c),p=b.reduce((a,x)=>a+(+x.p||0),0),n=b.reduce((a,x)=>a+(+x.n||0),0);return n?p/n:0};
+const tipOn=k=>{let r=null;S.tip.forEach(x=>{if(dday(x.t)===k)r=x});return r};
+const tipTonight=()=>{const r=tipOn(dday(Date.now()));return r&&r.t>=S.start?r:null};
+const stoppedNights=()=>Object.keys(S.chk).filter(k=>S.chk[k]==='ok'&&S.tip.some(x=>dday(x.t)===k)).length;
+let undoT=0,undoTm=0,undoTo=0,undoK='',mcAsked=false,mcLast=0,mcK=null;
+// the last thing you logged can be taken back for 6 seconds
+function undoArm(k,t){undoK=k;undoT=t;undoTm=Date.now()+6000;clearTimeout(undoTo);undoTo=setTimeout(renderTonight,6100)}
+function renderTonight(){
+  tnFix();const n=dToday().length,L=+S.limit||0,tp=tipTonight(),pd=perDrink(),bits=[];
+  if(n)bits.push(L?n+' of '+L+' drinks':n+(n===1?' drink':' drinks'));
+  if(n&&pd)bits.push('about '+rand(Math.round(n*pd)));
+  const uo=!!(undoT&&Date.now()<undoTm),s=uo?({tip:'Stop marked',buy:'Purchase saved'}[undoK]||'Drink logged'):bits.length?capf(bits.join(', ')):'No drinks yet';$('tonight').classList.toggle('stopped',!!tp);if($('tnStat').textContent!==s)$('tnStat').textContent=s;
+  const c=$('tnDrinkC'),ct=n?(L?n+'/'+L:String(n)):'';c.hidden=!n;if(c.textContent!==ct)c.textContent=ct;c.classList.toggle('full',!!L&&n>=L);
+  const tb=$('tnTipsy'),tl=tp?'Stopped at '+hm(tp.t):'I\'m tipsy, stopping';tb.disabled=!n||!!tp;tb.classList.toggle('done',!!tp);if(tb.lastElementChild.textContent!==tl)tb.lastElementChild.textContent=tl;
+  $('tnUndo').hidden=!uo;
+  const sn=String(stoppedNights());if($('tStop').textContent!==sn)$('tStop').textContent=sn;if($('sStop').textContent!==sn)$('sStop').textContent=sn;
+}
+// one tap logs a drink; if it would take you past your limit, the old sheet asks first (and restarts if you log it)
+$('tnDrink').addEventListener('click',()=>{tnFix();const n=Date.now(),L=+S.limit||0;if(dToday().length+1>L){openDrink();return}
+  const tp=tipTonight();S.log.push(tp?{t:n,a:1}:{t:n});if(S.log.length>3000)S.log=S.log.slice(-3000);undoArm('drink',n);save();render();buzz();
+  const c=$('tnDrinkC');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  if(tp)toast('Logged. You said you were stopping at '+hm(tp.t)+'.')});
+$('tnUndo').addEventListener('click',()=>{tnFix();const A=undoK==='tip'?S.tip:undoK==='buy'?S.buy:S.log,i=A.findIndex(x=>x.t===undoT);if(i>=0)A.splice(i,1);undoT=0;save();render()});
+$('tnTipsy').addEventListener('click',()=>{tnFix();if(!dToday().length||tipTonight())return;const n=Date.now();S.tip.push({t:n});if(S.tip.length>1000)S.tip=S.tip.slice(-1000);undoArm('tip',n);save();render();
+  buzz();setTimeout(buzz,90);toast('Stopped at '+hm(n)+'. Good call.');if(G&&!reduce)G.rotY+=Math.PI*2});
+function slipOpen(){tnFix();const tp=tipTonight();$('slipP').textContent="One bad night doesn't erase the days you did. This streak moves to History and your days in control restart from now."+(tp?' You said you were stopping at '+hm(tp.t)+', and that stays in your history.':'');$('slip').classList.add('on')}
+$('tnLost').addEventListener('click',slipOpen);
+$('tnRide').addEventListener('click',()=>openCrave());
+// what you bought
+let byK='six',byN=6;
+function byDraw(){$('byChips').innerHTML=Object.keys(BUYK).map(k=>'<button class="chip'+(k===byK?' on':'')+'" data-k="'+k+'">'+BUYK[k].l+'</button>').join('');$('byN').textContent=byN;
+  const p=+$('byP').value||0;$('byPer').textContent=byN===0?'Mixers count toward what you spent, not your drinks.':p?'About '+rand(Math.round(p/byN*100)/100)+' a drink':''}
+function openBuy(){byK='six';byN=6;$('byP').value='';byDraw();$('buy').classList.add('on')}
+$('tnBuy').addEventListener('click',openBuy);
+$('byChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;byK=b.dataset.k;byN=BUYK[byK].n;byDraw()});
+$('byMinus').addEventListener('click',()=>{byN=Math.max(0,byN-1);byDraw()});
+$('byPlus').addEventListener('click',()=>{byN=Math.min(99,byN+1);byDraw()});
+$('byP').addEventListener('input',()=>{const p=+$('byP').value||0;$('byPer').textContent=byN===0?'Mixers count toward what you spent, not your drinks.':p?'About '+rand(Math.round(p/byN*100)/100)+' a drink':''});
+$('byNo').addEventListener('click',()=>$('buy').classList.remove('on'));
+$('buy').addEventListener('click',e=>{if(e.target===$('buy'))$('buy').classList.remove('on')});
+$('byYes').addEventListener('click',()=>{tnFix();const p=Math.max(0,Math.round((+$('byP').value||0)*100)/100),n=Date.now();S.buy.push({t:n,k:byK,n:byN,p});if(S.buy.length>2000)S.buy=S.buy.slice(-2000);undoArm('buy',n);save();render();
+  $('buy').classList.remove('on');toast('Saved: '+BUYK[byK].l.toLowerCase()+(p?', '+rand(p):'')+(p&&byN?' ('+rand(Math.round(p/byN))+' a drink)':''));buzz()});
+// the morning check-in: the most recent night you drank in this streak that you haven't answered for
+function mcFind(){tnFix();const tk=dday(Date.now()),by={};inStreak().forEach(x=>{const k=dday(x.t);if(k!==tk&&!S.chk[k])(by[k]=by[k]||[]).push(x.t)});
+  let best=null;Object.keys(by).forEach(k=>{const t=Math.max(...by[k]);if(!best||t>best.t)best={k,t,n:by[k].length}});
+  if(best&&Date.now()-best.t>4*DAY){Object.keys(by).forEach(k=>S.chk[k]='old');save();return null}
+  return best}
+function mcCheck(){if(mcAsked||SHOW||document.hidden||earnedAt(elNow())>S.seen)return;if(['slip','drink','buy','bk','crave','mchk'].some(id=>{const e=$(id);return e&&e.classList.contains('on')}))return;
+  const b=mcFind();if(!b)return;mcAsked=true;mcK=b;const tp=tipOn(b.k);
+  const wd=dday(Date.now()-DAY)===b.k?'last night':new Date(b.t-6*36e5).toLocaleDateString('en-ZA',{weekday:'long'})+' night';
+  $('mcT').textContent='How did '+wd+' end?';
+  $('mcP').textContent=b.n+(b.n===1?' drink':' drinks')+(tp?', and you said you were stopping at '+hm(tp.t)+'.':'.');$('mchk').classList.add('on')}
+function mcSettle(){const tk=dday(Date.now());inStreak().forEach(x=>{const k=dday(x.t);if(k!==tk&&!S.chk[k])S.chk[k]='old'})}
+$('mcOk').addEventListener('click',()=>{if(!mcK)return;const k=mcK.k,tp=!!tipOn(k);S.chk[k]='ok';mcSettle();mcK=null;save();render();$('mchk').classList.remove('on');
+  const sn=stoppedNights();toast(tp?'Stopped in time: '+sn+(sn===1?' night':' nights'):'Nice. Your days keep going.');if(tp&&G&&!reduce)G.rotY+=Math.PI*2});
+$('mcLost').addEventListener('click',()=>{if(!mcK)return;const k=mcK.k,tp=tipOn(k),t=Math.max(mcK.t,tp?tp.t:0)+1;S.chk[k]='lost';mcSettle();mcK=null;$('mchk').classList.remove('on');restartAt(Math.min(Date.now(),t))});
+$('mcLater').addEventListener('click',()=>{$('mchk').classList.remove('on');mcK=null});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){mcAsked=false;mcLast=0}});
+// History: every night with drinks, what you bought, when you said you were stopping, and how it ended
+function histNights(){tnFix();const dg={},G2=k=>dg[k]=dg[k]||{k,t:0,n:0,a:0,p:0,buys:[],tip:0};
+  S.log.forEach(x=>{const g=G2(dday(x.t));g.t=Math.max(g.t,x.t);g.n++;if(x.a)g.a++;g.p+=(+x.p||0)});
+  S.buy.forEach(x=>{const g=G2(dday(x.t));g.t=Math.max(g.t,x.t);g.buys.push(x);g.p+=(+x.p||0)});
+  S.tip.forEach(x=>{const g=G2(dday(x.t));g.tip=x.t;g.t=Math.max(g.t,x.t)});
+  return Object.values(dg)}
+function nightLi(g){const ch=S.chk[g.k],ok=ch==='ok',lost=ch==='lost',win=ok&&g.tip,bits=[],bp=g.buys.reduce((a,b)=>a+(+b.p||0),0),dp=g.p-bp;
+  if(g.tip)bits.push('Stopped at '+hm(g.tip)+(g.a?', '+g.a+' more after':''));
+  if(g.buys.length)bits.push('Bought '+g.buys.map(b=>(BUYK[b.k]||BUYK.other).l.toLowerCase()).join(', ')+(bp?' for '+rand(bp):''));
+  if(dp)bits.push(rand(dp)+' spent');
+  const tag=win?'<span class="stp">Stopped in time</span>':ok?'<span class="stp ok">In control</span>':lost?'<span class="stp lost">Lost control</span>':'';
+  return '<div class="li"><span class="ic" style="--tc:'+(lost?'#ff453a':win?'#30d158':'#ff9f0a')+'">'+(win?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg>')+'</span><div class="tx"><b>'+(g.n?g.n+(g.n===1?' drink':' drinks'):'Bought drinks')+tag+'</b><em class="nl">'+esc(bits.length?bits.join('. ')+'.':'Nothing else logged')+'</em></div><small>'+esc(fmtDay(g.t-6*36e5))+'</small></div>'}
 const BKP='DIC1:';
 $('bkCopy').addEventListener('click',()=>{const code=BKP+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   const show=()=>{$('bkPaste').hidden=true;$('bkT').textContent='Your backup';$('bkP').textContent='Copy all of this and keep it in Notes.';$('bkTx').value=code;$('bkYes').hidden=true;$('bkNo').textContent='Done';$('bk').classList.add('on');setTimeout(()=>{$('bkTx').focus();$('bkTx').select()},60)};
@@ -3065,12 +3224,12 @@ $('bkYes').addEventListener('click',()=>{
   try{let t=$('bkTx').value.trim();if(t.indexOf(BKP)===0)t=t.slice(BKP.length);const v=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))));
     if(!v||typeof v.start!=='number')throw 0;
     S=Object.assign({start:FIRST,spendM:2750,spend:0,drinks:0,why:'',goal:'',goalAmt:0,sound:true,streaks:[],urges:[],log:[],limit:2,updated:0},v);
-    ['urges','streaks','log'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});save();fillForm();lastE=null;render();$('bk').classList.remove('on');toast('Backup restored')}
+    ['urges','streaks','log','buy','tip'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.chk||typeof S.chk!=='object')S.chk={};save();fillForm();lastE=null;render();$('bk').classList.remove('on');toast('Backup restored')}
   catch(e){toast('That backup didn\u2019t work. Copy it again and paste the whole thing.')}
 });
 $('sNo').addEventListener('click',()=>$('slip').classList.remove('on'));
 $('slip').addEventListener('click',e=>{if(e.target===$('slip'))$('slip').classList.remove('on')});
-$('sYes').addEventListener('click',()=>{$('slip').classList.remove('on');restartAt(Date.now())});
+$('sYes').addEventListener('click',()=>{$('slip').classList.remove('on');S.chk[dday(Date.now())]='lost';restartAt(Date.now())});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(SHOW){const s=SHOW.stage;if(s==='pre')reveal();else if(s==='play')playDone();else if(s==='charge'||s==='hold'||s==='climax'){}else if(SHOW.mode==='unlock'){if(SHOW.q&&SHOW.q.length>1){if(!SHOW.auto)nextCoin()}else claim()}else closeShow(false);return}if($('crave').classList.contains('on'))closeCrave(false);$('slip').classList.remove('on');closeDrink();$('bk').classList.remove('on')}});
 
 /* ---------- Feel like an app: no pinch zoom ---------- */
