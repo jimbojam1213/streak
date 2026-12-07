@@ -492,6 +492,96 @@ nav{flex:1 1 auto;max-width:440px}
 @media(max-width:380px){.tnride svg{display:none}.tnride{padding:5px 11px}.tnh{gap:7px}}
 @media(max-height:720px){.dstats b{font-size:18px}.tonight{margin-top:8px;padding:9px 9px 10px}.tnh{padding-bottom:8px}.tn{min-height:66px;padding:8px 3px 7px;gap:4px}.tn svg{width:22px;height:22px}}
 @media(max-height:620px){.tn svg{display:none}.tn{min-height:48px}}
+
+/* v31: tabs */
+.cseg{flex:none;margin:0 0 12px}
+.cv{display:none}
+.cv.on{display:block;animation:paneIn .3s cubic-bezier(.3,.7,.2,1)}
+#cvProg .money{margin-top:2px}
+.plq{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding:0;border-radius:24px;overflow:hidden}
+.pc{display:flex;align-items:center;gap:11px;padding:14px 10px 14px 14px;min-width:0}
+.plq .pc{border-top:1px solid var(--line)}
+.plq .pc:nth-child(-n+2){border-top:0}
+.plq .pc:nth-child(2n){border-left:1px solid var(--line)}
+.pc>div{min-width:0}
+.pc b{display:block;font:800 21px/1.1 var(--round);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(180deg,#ffffff 25%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc b.dim{background:none;color:var(--faint);font:650 13.5px/1.3 var(--sans);white-space:normal}
+.pc>div>span{display:block;margin-top:2px;font-size:11.5px;line-height:1.25;color:var(--mute)}
+.plq.p3{grid-template-columns:repeat(3,1fr);margin:0 0 14px}
+.plq.p3 .pc{flex-direction:column;justify-content:flex-start;gap:7px;padding:13px 6px 12px;text-align:center;border-top:0}
+.plq.p3 .pc+.pc{border-left:1px solid var(--line)}
+.p3 .pc b{font-size:24px}
+.calk{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:8px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tl{gap:0}
+.tlm{margin:16px 6px 2px;font:650 13px/1.2 var(--sans);color:var(--mute)}
+.tl .tlm:first-child{margin-top:2px}
+.tl .li{position:relative;align-items:flex-start;padding:9px 4px 11px 0;background:none;border:0;border-radius:0}
+.tl .li::before{content:"";position:absolute;left:14.5px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.13)}
+.tl .tlm+.li::before{top:24px}
+.tl .li:last-child::before,.tl .li:has(+.tlm)::before{bottom:calc(100% - 24px)}
+.tl .li .ic{position:relative;z-index:1;border-radius:50%}
+.tl .li small{padding-top:3px}
+.tl .li.empty{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 16px}
+.tl .li.empty::before{display:none}
+.li b .stp.lg{color:#dcb4ff;background:rgba(191,90,242,.16)}
+.sbar{display:block;height:5px;margin-top:8px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#5e5ce6,#bf5af2);box-shadow:0 0 10px rgba(191,90,242,.45)}
+.sh{margin:24px 6px 9px;font:650 15px/1.2 var(--sans);color:var(--ink)}
+.help{margin:9px 8px 0;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.grp{border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.028));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 34px -26px rgba(0,0,0,.9)}
+.it .chev{width:16px;height:16px;margin-left:auto;flex:none;fill:none;stroke:var(--faint);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.it.ib:active{background:rgba(255,255,255,.05)}
+.shero{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 12px}
+.shc{position:relative;flex:none;width:60px;height:60px}
+.shc::before{content:"";position:absolute;inset:-32%;border-radius:50%;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.3}
+.shc img{position:relative;display:block;width:60px;height:60px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.sht{flex:1;min-width:0}
+.sht b{display:block;font:800 20px/1.15 var(--round);letter-spacing:-.01em;background:linear-gradient(180deg,#ffffff 30%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sht span{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}
+.shed{position:relative;flex:none;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;font-weight:650;color:var(--ink);overflow:hidden}
+.shed input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:.011;border:0;font-size:16px;-webkit-appearance:none;appearance:none;background:none;color:transparent}
+.stepr{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+.stepr button{width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line);color:var(--ink);font:600 19px/1 var(--round);transition:transform .12s ease,background .2s}
+.stepr button:active{transform:scale(.88);background:rgba(255,255,255,.17)}
+.it .stepr input{flex:none;width:42px;padding:6px 0;text-align:center;color:var(--ac);font:800 18px var(--round);-moz-appearance:textfield;appearance:textfield}
+.stepr input::-webkit-outer-spin-button,.stepr input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rin2{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.rin2 em{font-style:normal;color:var(--mute);font-weight:650}
+.it .rin2 input{flex:none;max-width:120px}
+.tl .li small{text-align:right;line-height:1.4}
+.it.hl{animation:hlrow 1.6s ease}
+@keyframes hlrow{0%,60%{background:rgba(255,255,255,.1)}100%{background:transparent}}
+.whyc{position:relative;padding:15px 16px 11px 50px}
+.whyc .qm{position:absolute;left:15px;top:5px;font:700 56px/1 Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#ffffff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.whyc textarea{min-height:50px;padding:2px 0 0;overflow:hidden;font:italic 17px/1.45 ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.whyc p{margin:8px 0 0;font-size:12px;color:var(--faint);text-align:right}
+.gcard{padding:12px 14px 15px}
+.gtop{display:flex;align-items:center;gap:11px}
+.gtop>input{flex:1;min-width:0;padding:8px 0;background:none;border:0;color:var(--ink);font:600 16px var(--sans)}
+.gtop .rin2{flex:none;height:38px;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.gtop .rin2 input{width:84px;max-width:110px;padding:0;background:none;border:0;text-align:right;color:var(--ac);font:700 16px var(--round)}
+.gcard .gbar{margin-top:13px}
+.gcard p{margin:8px 2px 0;font-size:12.5px;color:var(--mute)}
+.lostc{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin-top:24px;border-radius:18px;background:rgba(255,69,58,.09);border:1px solid rgba(255,69,58,.3);color:#ff7a72;font:650 16px var(--sans);transition:transform .15s ease}
+.lostc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lostc:active{transform:scale(.98)}
+.hnote{display:flex;gap:9px;align-items:flex-start;margin:14px 8px 6px;font-size:12px;line-height:1.45;color:var(--faint)}
+.hnote svg{flex:none;width:16px;height:16px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tbfix{margin:0 0 16px;padding:14px;border-radius:20px;background:linear-gradient(180deg,rgba(94,92,230,.17),rgba(94,92,230,.05));border:1px solid rgba(94,92,230,.32)}
+.tbh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.tbh b{display:block;margin-bottom:3px;font-size:15px}
+.tbh p{margin:0;font-size:13px;line-height:1.4;color:var(--mute)}
+.tn:not(.tnd){box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#tnBuy svg{stroke:#ffb340}
+#tnTipsy svg{stroke:#b9b7ff}
+.tnt.done svg{stroke:#30d158}
+.tnride svg{stroke:#64d2ff}
+.mcic{width:58px;height:58px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,214,10,.28),rgba(255,159,10,.06) 70%);box-shadow:0 0 34px -8px rgba(255,170,40,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.mcic svg{width:30px;height:30px;fill:none;stroke:#ffd27a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dprice input:focus-visible,.rin2 input:focus-visible,.gtop>input:focus-visible,.it input:not([type=checkbox]):focus-visible,.whyc textarea:focus-visible,.shed input:focus-visible{outline:none}
+.dprice:focus-within,.gtop .rin2:focus-within,.shed:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.it:has(input:not([type=checkbox]):focus){background:rgba(255,255,255,.04)}
+.whyc:focus-within,.gcard:has(.gtop>input:focus){border-color:rgba(255,255,255,.2)}
 </style>
 </head>
 <body>
@@ -533,17 +623,21 @@ nav{flex:1 1 auto;max-width:440px}
 
   <section class="pane" id="p-coins">
     <header class="ph"><h1>Coins</h1><p id="earnedL"></p></header>
+    <div class="seg cseg" id="cseg"><i></i><button class="on" data-c="col">Collection</button><button data-c="prog">Progress</button></div>
     <div class="scroll">
-      <div id="grid"></div>
-      <div class="money frame"><span>Money not spent</span><b id="sMoney">R0</b><p id="sMoneySub"></p><div class="goal" id="goal" hidden><div class="gbar"><i id="gbar"></i></div><p id="gtx"></p></div></div>
-      <div class="rows">
-        <div class="row"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><span>Hours in control</span><b id="sHours">0</b></div>
-        <div class="row"><span class="ic" style="--tc:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 3-6.4 6-10.6z"/></svg></span><span>Days sober</span><b id="sSober">0</b></div>
-        <div class="row"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span>Nights stopped in time</span><b id="sStop">0</b></div>
-        <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span>Spent on drinks</span><b id="sSpent">R0</b></div>
-        <div class="row"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span>Drinks skipped</span><b id="sDrinks">0</b></div>
-        <div class="row"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg></span><span>Cravings beaten</span><b id="sUrges">0</b></div>
-        <div class="row"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><span>Longest streak</span><b id="sBest">0 days</b></div>
+      <div class="cv on" id="cvCol"><div id="grid"></div></div>
+      <div class="cv" id="cvProg">
+        <div class="money frame"><span>Money not spent</span><b id="sMoney">R0</b><p id="sMoneySub"></p><div class="goal" id="goal" hidden><div class="gbar"><i id="gbar"></i></div><p id="gtx"></p></div></div>
+        <div class="plq frame">
+          <div class="pc"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg></span><div><b id="sHours">0</b><span>hours in control</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.4 6 10.6a6 6 0 0 1-12 0c0-3.2 3-6.4 6-10.6z"/></svg></span><div><b id="sSober">0</b><span>days sober</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><div><b id="sStop">0</b><span>nights stopped in time</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg></span><div><b id="sUrges">0</b><span>cravings beaten</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><div><b id="sDrinks">0</b><span>drinks skipped</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#bf5af2"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div><b id="sBest">0 days</b><span>longest streak</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><div><b id="sSpent">R0</b><span>spent on drinks</span></div></div>
+          <div class="pc"><span class="ic" style="--tc:#ffb340"><svg viewBox="0 0 24 24"><path d="M4 12.5V5h7.5l8.5 8.5-6.5 6.5z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg></span><div><b id="sPer">R0</b><span>per drink, roughly</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -551,44 +645,55 @@ nav{flex:1 1 auto;max-width:440px}
   <section class="pane" id="p-history">
     <header class="ph"><h1>History</h1></header>
     <div class="scroll">
-      <div class="hsum"><div class="frame"><b id="hBeat">0</b><span>beaten</span></div><div class="frame"><b id="hLog">0</b><span id="hLogL">drinks</span></div><div class="frame"><b id="hRes">0</b><span>restarts</span></div></div>
+      <div class="plq p3 frame">
+        <div class="pc"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b id="hBeat">0</b><span id="hBeatL">cravings beaten</span></div></div>
+        <div class="pc"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><div><b id="hLog">0</b><span id="hLogL">drinks logged</span></div></div>
+        <div class="pc"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span><div><b id="hRes">0</b><span id="hResL">restarts</span></div></div>
+      </div>
       <div class="cal frame">
         <div class="calh"><button id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="calT"></b><button id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="calw"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
         <div class="cald" id="calD"></div>
         <div class="calk"><span><i class="k1"></i>Sober all day</span><span><i class="k2"></i>Part of the day</span><span><i class="k5"></i>Had a drink</span><span><i class="k6"></i>Stopped in time</span><span><i class="k3"></i>Restart</span><span><i class="k4"></i>Craving beaten</span></div>
       </div>
-      <div class="seg" id="seg"><i></i><button class="on" data-h="urges">Drinks and cravings</button><button data-h="streaks">Past streaks</button></div>
-      <div class="list" id="hist"></div>
+      <div class="seg" id="seg"><i></i><button class="on" data-h="urges">Nights and cravings</button><button data-h="streaks">Past streaks</button></div>
+      <div class="list tl" id="hist"></div>
     </div>
   </section>
 
   <section class="pane" id="p-settings">
     <header class="ph"><h1>Settings</h1></header>
     <div class="scroll">
-      <div class="tbfix"><h3>Want the scene under the clock?</h3><p>Your iPhone set that black bar when you added the app, and only adding it again changes it. Tap below to copy a backup, delete the app from your home screen, add it again from Safari, then use Restore a backup down in Settings.</p><button class="go" id="tbCopy">Copy a backup</button></div>
-      <div class="grp">
-        <label class="it"><span class="ic" style="--tc:#ff9f0a"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lab">Counting since</span><input type="datetime-local" id="fStart"></label>
-        <label class="it"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span class="lab">Daily drink limit</span><input type="number" inputmode="numeric" id="fLimit" placeholder="0" min="0" max="30"></label>
-        <label class="it"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M8 19V5h5a4 4 0 0 1 0 8H8M12.5 13l4.5 6"/></svg></span><span class="lab">Spend per month (R)</span><input type="number" inputmode="decimal" id="fSpend" placeholder="0"></label>
-        <label class="it"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span class="lab">Drinks a week</span><input type="number" inputmode="numeric" id="fDrinks" placeholder="0"></label>
+      <div class="tbfix"><div class="tbh"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M7 6.8h10"/></svg></span><div><b>Get the scene under the clock</b><p>Your iPhone locked in that black bar when you first added the app. Copy a backup, delete the app, add it again from Safari, then restore the backup here.</p></div></div><button class="go" id="tbCopy">Copy a backup</button></div>
+      <div class="shero frame">
+        <span class="shc"><img id="shCoin" alt=""></span>
+        <div class="sht"><b id="shDays">0 days in control</b><span id="shSince"></span></div>
+        <span class="shed">Change<input type="datetime-local" id="fStart" aria-label="Counting since"></span>
       </div>
-      <p class="foot">Going over your daily limit restarts your days in control. A day runs from 6am to 6am, so a late night counts as one. Set it to 0 to restart on any drink. Changes save as you go.</p>
-      <p class="gh">Why you're doing this</p>
-      <div class="grp"><textarea id="fWhy" placeholder="Something to read when it gets hard"></textarea></div>
-      <p class="foot">Shows on the craving screen.</p>
-      <p class="gh">Saving for</p>
+      <p class="sh">Your numbers</p>
       <div class="grp">
-        <label class="it"><span class="ic" style="--tc:#ff375f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="lab">Goal</span><input type="text" id="fGoal" placeholder="e.g. New phone" maxlength="40" autocomplete="off"></label>
-        <label class="it"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M8 19V5h5a4 4 0 0 1 0 8H8M12.5 13l4.5 6"/></svg></span><span class="lab">Cost (R)</span><input type="number" inputmode="decimal" id="fGoalAmt" placeholder="0"></label>
+        <div class="it"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg></span><span class="lab">Drink limit</span><span class="stepr" data-max="30"><button type="button" data-d="-1" aria-label="Lower the drink limit">−</button><input type="number" inputmode="numeric" id="fLimit" min="0" max="30" aria-label="Drink limit"><button type="button" data-d="1" aria-label="Raise the drink limit">+</button></span></div>
+        <div class="it"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a1.5 1.5 0 0 1-1.5 1.4H9.7a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M7.5 9h9"/></svg></span><span class="lab">Drinks a week</span><span class="stepr" data-max="200"><button type="button" data-d="-1" aria-label="Fewer drinks a week">−</button><input type="number" inputmode="numeric" id="fDrinks" min="0" max="200" placeholder="0" aria-label="Drinks a week"><button type="button" data-d="1" aria-label="More drinks a week">+</button></span></div>
+        <label class="it"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><path d="M8 19V5h5a4 4 0 0 1 0 8H8M12.5 13l4.5 6"/></svg></span><span class="lab">Spend per month</span><span class="rin2"><em>R</em><input type="number" inputmode="decimal" id="fSpend" placeholder="0"></span></label>
       </div>
-      <p class="foot">The money you're not spending on drinks fills this up. Track it on the Coins tab.</p>
-      <div class="grp" style="margin-top:22px"><label class="it"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="lab">Coin sounds</span><span class="sw"><input type="checkbox" id="fSound" role="switch" aria-label="Coin sounds"><i></i></span></label></div>
-      <p class="gh">Your data</p>
-      <div class="grp"><button class="it ib" id="bkCopy"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></span><span class="lab">Copy a backup</span></button><button class="it ib" id="bkLoad"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span><span class="lab">Restore a backup</span></button></div>
-      <p class="foot">Everything is saved on this phone only. Before you delete the app (to get a new icon, say), copy a backup and keep it in Notes. Then restore it in the new one.</p>
-      <div class="grp" style="margin-top:24px"><button class="reset" id="slipBtn"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span>I lost control</button></div>
-      <p class="foot">Stopping after heavy drinking can cause withdrawal. If you get shaking, sweating, a racing heart or confusion, see a doctor.</p>
+      <p class="help">Going over your limit restarts your days in control. A night runs 6am to 6am, and 0 means any drink. The other two are what you used to drink and spend, for drinks skipped and money not spent.</p>
+      <p class="sh">Why you're doing this</p>
+      <div class="whyc frame"><span class="qm" aria-hidden="true">“</span><textarea id="fWhy" rows="2" placeholder="Something to read when it gets hard"></textarea><p>Shows when you ride out a craving</p></div>
+      <p class="sh">Saving for</p>
+      <div class="gcard frame">
+        <div class="gtop"><span class="ic" style="--tc:#ff375f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><input type="text" id="fGoal" placeholder="What you're saving for" maxlength="40" autocomplete="off"><span class="rin2"><em>R</em><input type="number" inputmode="decimal" id="fGoalAmt" placeholder="0" aria-label="What it costs"></span></div>
+        <div class="gbar"><i id="sgBar"></i></div>
+        <p id="sgTx"></p>
+      </div>
+      <p class="sh">App</p>
+      <div class="grp">
+        <label class="it"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="lab">Coin sounds</span><span class="sw"><input type="checkbox" id="fSound" role="switch" aria-label="Coin sounds"><i></i></span></label>
+        <button class="it ib" id="bkCopy"><span class="ic" style="--tc:#30d158"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></span><span class="lab">Copy a backup</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="it ib" id="bkLoad"><span class="ic" style="--tc:#0a84ff"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></span><span class="lab">Restore a backup</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="help">Changes save as you go, and everything stays on this phone. Keep a backup in Notes before you delete the app.</p>
+      <button class="lostc" id="slipBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>I lost control</button>
+      <p class="hnote"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Stopping after heavy drinking can cause withdrawal. If you get shaking, sweating, a racing heart or confusion, see a doctor.</span></p>
     </div>
   </section>
 </main>
@@ -648,7 +753,7 @@ nav{flex:1 1 auto;max-width:440px}
 </div></div>
 
 <div class="modal" id="mchk"><div class="card" role="dialog" aria-modal="true" aria-labelledby="mcT">
-  <h2 id="mcT">How did last night end?</h2>
+  <div class="mcic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18.5h18"/><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0"/><path d="M12 5v2.6M5.9 8.6l1.8 1.7M18.1 8.6l-1.8 1.7"/></svg></div><h2 id="mcT">How did last night end?</h2>
   <p id="mcP"></p>
   <div class="acts mcacts"><button class="go" id="mcOk">Stayed in control</button><button class="ghostbtn lostbtn" id="mcLost">I lost control</button></div>
   <button class="mclater" id="mcLater">Ask me later</button>
@@ -2974,7 +3079,7 @@ function go(t){
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('ind').style.transform='translateX('+TABS.indexOf(t)*100+'%)';
-  todayOn=t==='today';if(t==='coins'){RSEL=null;renderGrid();countUp()}
+  todayOn=t==='today';if(t==='coins'){RSEL=null;renderGrid();countUp()}if(t==='settings')requestAnimationFrame(whyGrow);
   try{localStorage.setItem(KEY+'-tab',t)}catch(e){}
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
@@ -3028,20 +3133,26 @@ $('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM
 $('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()});
 let hTab='urges';
 function renderHist(){
-  $('hBeat').textContent=S.urges.filter(u=>u.beat).length;$('hLog').textContent=S.log.length;$('hLogL').textContent=S.log.length===1?'drink':'drinks';$('hRes').textContent=S.streaks.length;
-  const urgeLi=u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat it':'Logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(fmtDate(u.t))+'</small></div>'};
-  const ev=S.urges.map(u=>({t:u.t,u})).concat(histNights().map(g=>({t:g.t,g}))).sort((a,b)=>b.t-a.t).slice(0,80);
-  const items=hTab==='urges'
-    ?ev.map(e=>e.g?nightLi(e.g):urgeLi(e.u))
-    :S.streaks.slice().reverse().map(s=>'<div class="li"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div class="tx"><b>'+esc(dur(s.end-s.start))+'</b><em>'+esc(fmtDate(s.start))+' to '+esc(fmtDate(s.end))+'</em></div></div>');
-  $('hist').innerHTML=items.length?items.join(''):'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Nights you drink show up here. Use the Tonight buttons on Today to log them.':'No past streaks. Keep it that way.')+'</div>';
+  const nb=S.urges.filter(u=>u.beat).length,nl=S.log.length,nr=S.streaks.length;
+  $('hBeat').textContent=nb;$('hBeatL').textContent=nb===1?'craving beaten':'cravings beaten';
+  $('hLog').textContent=nl;$('hLogL').textContent=nl===1?'drink logged':'drinks logged';
+  $('hRes').textContent=nr;$('hResL').textContent=nr===1?'restart':'restarts';
+  const urgeLi=u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat a craving':'Craving logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(tlDay(u.t))+'<br>'+esc(hm(u.t))+'</small></div>'};
+  const best=Math.max(elNow(),1,...S.streaks.map(s=>s.end-s.start));
+  const streakLi=s=>{const len=s.end-s.start;return '<div class="li"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div class="tx"><b>'+esc(dur(len))+(len>=best?'<span class="stp lg">Longest</span>':'')+'</b><em>'+esc(fmtDate(s.start))+' to '+esc(fmtDate(s.end))+'</em><span class="sbar"><i style="width:'+Math.max(3,len/best*100).toFixed(1)+'%"></i></span></div></div>'};
+  const rows=hTab==='urges'
+    ?S.urges.map(u=>({t:u.t,s:u.t,h:urgeLi(u)})).concat(histNights().map(g=>({t:g.t-6*36e5,s:g.t,h:nightLi(g)}))).sort((a,b)=>b.s-a.s).slice(0,80)
+    :S.streaks.slice().reverse().map(s=>({t:s.end,h:streakLi(s)}));
+  const yr=new Date().getFullYear();let out='',cur=-1;
+  rows.forEach(r=>{const d=new Date(r.t),k=d.getFullYear()*12+d.getMonth();if(k!==cur){cur=k;out+='<p class="tlm">'+esc(d.toLocaleDateString('en-ZA',d.getFullYear()===yr?{month:'long'}:{month:'long',year:'numeric'}))+'</p>'}out+=r.h});
+  $('hist').innerHTML=rows.length?out:'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Nights you drink show up here. Use the Tonight buttons on Today to log them.':'No past streaks. Keep it that way.')+'</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hTab=b.dataset.h;$('seg').classList.toggle('r',hTab==='streaks');$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHist()});
 
 function fillForm(){
   const loc=new Date(S.start-new Date(S.start).getTimezoneOffset()*6e4).toISOString().slice(0,16);
   $('fStart').value=loc;$('fStart').dataset.v=loc;$('fSpend').value=S.spendM||'';$('fDrinks').value=S.drinks||'';$('fWhy').value=S.why||'';
-  $('fGoal').value=S.goal||'';$('fGoalAmt').value=S.goalAmt||'';$('fSound').checked=S.sound!==false;$('fLimit').value=S.limit;
+  $('fGoal').value=S.goal||'';$('fGoalAmt').value=S.goalAmt||'';$('fSound').checked=S.sound!==false;$('fLimit').value=S.limit;whyGrow();fitR();
 }
 function applyForm(){
   if($('fStart').value!==$('fStart').dataset.v){const t=new Date($('fStart').value).getTime();if(!isNaN(t)&&t<=Date.now())S.start=t}
@@ -3070,10 +3181,10 @@ function tick(){
   const sb=soberDays();setNum('tSober',String(sb));$('tSoberL').textContent=sb===1?'day sober':'days sober';$('sSober').textContent=sb.toLocaleString('en-ZA');$('sSpent').textContent=rand(spent);
   const dn=dToday().length,dc=$('dCount');dc.hidden=!dn;if(dn){dc.textContent=dn+'/'+S.limit;dc.classList.toggle('full',dn>=S.limit)}
   $('srDays').textContent=d+(d===1?' day':' days')+' in control';
-  renderTonight();if(!mcAsked&&Date.now()-mcLast>4000){mcLast=Date.now();setTimeout(mcCheck,0)}
+  stTick(el,d,e,mv);renderTonight();if(!mcAsked&&Date.now()-mcLast>4000){mcLast=Date.now();setTimeout(mcCheck,0)}
 }
 function render(){
-  const d0=new Date(S.start);$('since').textContent='since '+d0.toLocaleDateString('en-ZA',{weekday:'short'})+' '+d0.getDate()+' '+d0.toLocaleDateString('en-ZA',{month:'short'})+', '+d0.toLocaleTimeString('en-ZA',{hour:'numeric',minute:'2-digit',hour12:true});
+  const d0=new Date(S.start);$('since').textContent='since '+d0.toLocaleDateString('en-ZA',{weekday:'short'})+' '+d0.getDate()+' '+d0.toLocaleDateString('en-ZA',{month:'short'})+', '+d0.toLocaleTimeString('en-ZA',{hour:'numeric',minute:'2-digit',hour12:true});$('shSince').textContent=$('since').textContent;
   const el=elNow(),beat=S.urges.filter(u=>u.beat).length;
   $('sUrges').textContent=beat;
   const best=Math.floor(Math.max(el,...S.streaks.map(s=>s.end-s.start))/DAY);$('sBest').textContent=best+(best===1?' day':' days');
@@ -3210,7 +3321,43 @@ function nightLi(g){const ch=S.chk[g.k],ok=ch==='ok',lost=ch==='lost',win=ok&&g.
   if(g.buys.length)bits.push('Bought '+g.buys.map(b=>(BUYK[b.k]||BUYK.other).l.toLowerCase()).join(', ')+(bp?' for '+rand(bp):''));
   if(dp)bits.push(rand(dp)+' spent');
   const tag=win?'<span class="stp">Stopped in time</span>':ok?'<span class="stp ok">In control</span>':lost?'<span class="stp lost">Lost control</span>':'';
-  return '<div class="li"><span class="ic" style="--tc:'+(lost?'#ff453a':win?'#30d158':'#ff9f0a')+'">'+(win?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg>')+'</span><div class="tx"><b>'+(g.n?g.n+(g.n===1?' drink':' drinks'):'Bought drinks')+tag+'</b><em class="nl">'+esc(bits.length?bits.join('. ')+'.':'Nothing else logged')+'</em></div><small>'+esc(fmtDay(g.t-6*36e5))+'</small></div>'}
+  return '<div class="li"><span class="ic" style="--tc:'+(lost?'#ff453a':win?'#30d158':'#ff9f0a')+'">'+(win?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6.5 4h11l-1.4 6.6a4.2 4.2 0 0 1-8.2 0z"/><path d="M12 14.8V20M8.5 20h7"/></svg>')+'</span><div class="tx"><b>'+(g.n?g.n+(g.n===1?' drink':' drinks'):'Bought drinks')+tag+'</b><em class="nl">'+esc(bits.length?bits.join('. ')+'.':'Nothing else logged')+'</em></div><small>'+esc(tlDay(g.t-6*36e5))+'</small></div>'}
+
+/* ---------- v31: tabs ---------- */
+// Coins: Collection or Progress
+var cTab='col';
+$('cseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cTab)return;cTab=b.dataset.c;$('cseg').classList.toggle('r',cTab==='prog');
+  $('cseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('cvCol').classList.toggle('on',cTab==='col');$('cvProg').classList.toggle('on',cTab==='prog');
+  $('p-coins').querySelector('.scroll').scrollTop=0;if(cTab==='prog')countUp();buzz()});
+// steppers: tap for one, hold to keep going; the number in the middle can still be typed
+document.querySelectorAll('.stepr').forEach(sp=>{const inp=sp.querySelector('input'),mx=+sp.dataset.max||99;let rt=0,ri=0;
+  const step=d=>{const v=Math.max(0,Math.min(mx,(parseInt(inp.value,10)||0)+d));if(String(v)===inp.value)return;inp.value=v;if(inp.id==='fLimit')S.limit=v;else S.drinks=v;save();tick();buzz()};
+  const stop=()=>{clearTimeout(rt);clearInterval(ri)};
+  sp.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const d=+b.dataset.d;stop();step(d);rt=setTimeout(()=>{ri=setInterval(()=>step(d),85)},420)});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>sp.addEventListener(n,stop));
+  sp.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)step(+b.dataset.d)});
+});
+// the History timeline shows the day once (months are headers) and the time under it for cravings
+function tlDay(t){const d=new Date(t);return d.toLocaleDateString('en-ZA',{weekday:'short'})+' '+d.getDate()}
+// rand amounts sit right next to their R
+function fitR(){['fSpend','fGoalAmt'].forEach(id=>{const e=$(id);if(e)e.style.width=(Math.max(1,(e.value||e.placeholder||'').length)+.7)+'ch'})}
+['fSpend','fGoalAmt'].forEach(id=>$(id).addEventListener('input',fitR));
+// drinks skipped needs one number from Settings: tapping it takes you there
+$('sDrinks').closest('.pc').addEventListener('click',()=>{if(+S.drinks)return;go('settings');setTimeout(()=>{const r=$('fDrinks').closest('.it');r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),1600)},140)});
+// your reason grows with what you write
+function whyGrow(){const w=$('fWhy');if(!w||!w.offsetParent)return;w.style.height='auto';w.style.height=w.scrollHeight+'px'}
+$('fWhy').addEventListener('input',whyGrow);
+// Settings hero, goal card and per drink cost, kept current by the clock
+var shE='';
+function stTick(el,d,e,mv){
+  const sdt=d+(d===1?' day':' days')+' in control';if($('shDays').textContent!==sdt)$('shDays').textContent=sdt;
+  const ck=e+'|'+fontReady;if(shE!==ck){shE=ck;$('shCoin').src=thumb(Math.max(0,Math.min(MS.length-1,e-1)),e===0)}
+  const pd=perDrink(),pt=pd?rand(pd):'Not yet',pe=$('sPer');if(pe.textContent!==pt){pe.textContent=pt;pe.className=pd?'':'dim'}
+  const ga=+S.goalAmt||0;let gt,gw='0%';
+  if(ga>0){const p=Math.min(1,mv/ga);gw=(p*100).toFixed(1)+'%';gt=p>=1?'Goal reached. '+(S.goal||'Your goal')+' is covered.':rand(mv)+' of '+rand(ga)+' saved so far ('+Math.floor(p*100)+'%)'}
+  else gt="Add what it costs and the money you don't spend on drinks fills it up.";
+  const sg=$('sgBar');if(sg.style.width!==gw)sg.style.width=gw;if($('sgTx').textContent!==gt)$('sgTx').textContent=gt;
+}
 const BKP='DIC1:';
 $('bkCopy').addEventListener('click',()=>{const code=BKP+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   const show=()=>{$('bkPaste').hidden=true;$('bkT').textContent='Your backup';$('bkP').textContent='Copy all of this and keep it in Notes.';$('bkTx').value=code;$('bkYes').hidden=true;$('bkNo').textContent='Done';$('bk').classList.add('on');setTimeout(()=>{$('bkTx').focus();$('bkTx').select()},60)};
