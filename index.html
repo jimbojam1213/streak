@@ -439,6 +439,8 @@ html.obar .tbfix{display:block}
 .shpg.done{animation:pipDone .5s ease-out}
 @keyframes pipDone{0%{filter:brightness(1)}35%{filter:brightness(2.4) drop-shadow(0 0 8px var(--pc,#fff))}100%{filter:brightness(1)}}
 .show:not(.pre) #shAll{display:none}
+@media(prefers-reduced-motion:no-preference){.show.jr.pre .mys{animation:mysBeat 1.5s ease-in-out infinite}}
+@keyframes mysBeat{0%,40%,100%{scale:1}8%{scale:1.05}16%{scale:1}24%{scale:1.03}}
 </style>
 </head>
 <body>
@@ -731,7 +733,7 @@ if(S.spendM==null)S.spendM=2750;
 if(!Array.isArray(S.urges))S.urges=[];if(!Array.isArray(S.streaks))S.streaks=[];if(!Array.isArray(S.log))S.log=[];if(S.limit==null)S.limit=2;
 function migrate(o){if(!o||o.cv===2)return false;if(o.seen!=null&&o.seen>0)o.seen=MS.indexOf(MSO[Math.min(o.seen,MSO.length)-1])+1;o.cv=2;return true}
 if(migrate(S)){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-if(S.rv!==8){S.seen=0;S.rv=8;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.rv!==9){S.seen=0;S.rv=9;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let ref=null;
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref)ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}
@@ -1904,7 +1906,7 @@ function rvTick(now){
   let f=fx;if(st==='pre'||(COVER[kind]&&((fresh&&el<.3)||(st==='play'&&pe<.3))))f=null;
   if(MK.dirty&&MK.tex){MK.tex.needsUpdate=true;MK.dirty=false}
   rtSize(cv.width/pr*RTF[PERF?PERF.s.q:0],cv.height/pr*RTF[PERF?PERF.s.q:0]);const rs=RVRT.w/cv.width;
-  direct(S0,st,k,b,el,pn,dt);{const ccx=(G.ccx||0)/(cv.width/pr),ccy=1-(G.ccy||0)/(G.CH||1);[RVRT.cbg,RVRT.cfg].forEach(o=>{const u=o.material.uniforms;u.uDim.value=RLM.dim==null?1:RLM.dim;u.uVig.value=RLM.vig||0;u.uCC.value.set(ccx,ccy);u.uAsp.value=cv.width/cv.height})}
+  direct(S0,st,k,b,el,pn,dt);{const ccx=(G.ccx||0)/(cv.width/pr),ccy=1-(G.ccy||0)/(G.CH||1);[RVRT.cbg,RVRT.cfg].forEach(o=>{const u=o.material.uniforms;u.uDim.value=RLM.dim==null?1:RLM.dim;u.uVig.value=RLM.vig||0;u.uCA.value=RLM.ca||0;u.uCC.value.set(ccx,ccy);u.uAsp.value=cv.width/cv.height})}
   if(kind==='Fireflies')ffCalc(RLM.ff,now%600,k,b,RLM.seed,RLM.v.env,RLM.tp,RLM.th||0);
   [RLM.m.bg,RLM.m.fg].forEach(o=>{if(!o)return;const u=o.material.uniforms;u.uA.value.x=cov;u.uRes.value.set(RVRT.w,RVRT.h);u.uC.value.set((G.ccx||0)*pr*rs,(G.CH-(G.ccy||0))*pr*rs);u.uR.value=L.D/2*pr*rs;u.uZ.value=RLM.z||1;if(kind==='Fireflies')u.uFF.value=RLM.ff;u.uT.value=now%600;u.uK.value=k;u.uB.value=b;u.uF.value=RLM.f||0;u.uQ.value=RLM.q||0;u.uY.value=fx&&fx.y||0;u.uTP.value.set(RLM.tp[0],RLM.tp[1]);u.uRP.value.set(RLM.rp[0],RLM.rp[1],RLM.rps||0);u.uTH.value=RLM.th||0;for(let j=0;j<6;j++){const w=RLM.fw[RLM.fw.length-1-j];u.uFW.value[j].set(w?w[0]:0,w?w[1]:0,w?w[2]:0)}u.uRA.value.set(ra[0],ra[1],ra[2]);u.uRL.value.set(rl[0],rl[1],rl[2])});
   if((st==='climax'||st==='play')&&!reduce){const [hx,hy]=coinCenter();rvSpawn(kind,k,dt,hx,hy,L.D/2,f)}
@@ -1949,11 +1951,11 @@ const RVBOOM={
 };
 function startClimax(fin){
   const S0=SHOW,sh=$('show'),big=!!(S0.all&&S0.all.length>8),d=RVD[S0.kind]||3.8;
-  if(fin)S0.cd=reduce?.05:.9+2*(1-(S0.k0||0));else{S0.k0=0;S0.cine=!S0.auto&&!reduce&&!!CINE[S0.kind];S0.cd=reduce?.05:S0.auto?d*(big?.42:.62):S0.cine?CINE[S0.kind]:d;if(S0.cine&&RLM){mkClear();RLM.chain=null;RLM.shk=0;RLM.ctr=null}}
+  if(fin)S0.cd=reduce?.05:.9+2*(1-(S0.k0||0));else{S0.k0=0;S0.cine=!S0.auto&&!reduce&&!!CINE[S0.kind];S0.cd=reduce?.05:S0.auto?d*(big?.42:.62):S0.cine?CINE[S0.kind]:d;if(S0.cine&&RLM){mkClear();RLM.chain=null;RLM.shk=0;RLM.ctr=null;RLM.birds=0;RLM.flr=0}}
   S0.stage='climax';S0.t0=performance.now();
   if(RLM&&S0.kind==='legend'&&!fin){const nw=performance.now()/1000;RLM.at=RLM.ra0.map((a,i)=>a+RDIR[i]*.18*nw)}
   sh.classList.remove('pre','play');sh.classList.add('charge');
-  const a=rvAudio();if(a){try{(RVSND[S0.kind]||RVSND.legend)(a,a.currentTime+.04,S0.cd,S0.v?S0.v.env:0)}catch(e){}}
+  const a=rvAudio();if(a){try{(RVSND[S0.kind]||RVSND.legend)(a,a.currentTime+.04,S0.cd,S0.v?S0.v.env:0)}catch(e){}if(!reduce&&!S0.auto&&RISE[S0.kind])try{SFX.riser(a,a.currentTime+.04,S0.cd)}catch(e){}}
   buzz();
   const tok=S0,k0=S0.k0||0;(RVEV[S0.kind]||[]).forEach(([x,fn])=>{if(x<k0)return;setTimeout(()=>{if(SHOW===tok&&SHOW.stage==='climax')fn()},(x-k0)/(1-k0)*S0.cd*1000)});
   setTimeout(()=>{if(SHOW===tok)boom()},S0.cd*1000);
@@ -2182,9 +2184,12 @@ const SFX={
   boing(){const a=rvAudio();if(a)osc(a,a.currentTime+.005,.35,'sine',220,110,.12,.01,.3,.3)},
   // each step forward rings the next note of the realm's scale
   note(i,N){const a=rvAudio();if(!a)return;const sc=[1,9/8,5/4,3/2,5/3,2,9/4,5/2,3,10/3,4],r=NROOT[SHOW&&SHOW.kind]||392,f=r*sc[Math.min(sc.length-1,Math.round(i*8/(N||8)))],t=a.currentTime+.005;ping(a,t,f,.05,1.3,.75);ping(a,t+.01,f*2,.014,.8,.85)},
+  riser(a,t,cd){const L=Math.min(1.8,cd*.7);nly(a,noise(a),t+cd-L,L,'bandpass',320,6800,1.3,.13,L*.92,.04,.5,0);osc(a,t+cd-L,L,'sine',180,720,.03,L*.9,.04,.4)},
+  impact(kind){const a=rvAudio();if(!a)return;const t=a.currentTime+.005,r=NROOT[kind]||392;if(!BIGLOW[kind])osc(a,t,1.1,'sine',84,30,.42,.004,1,.15);nly(a,bnoise(a),t,.45,'lowpass',1600,180,.8,.22,.003,.4,.3);[1,1.5,2,3].forEach((m,j)=>bell(a,t+.03+j*.035,r*m,.028,2.8))},
   // finished: a shimmering chord and a rising rush of air
   chord(){const a=rvAudio();if(!a)return;const t=a.currentTime+.01,r=NROOT[SHOW&&SHOW.kind]||392;[1,1.25,1.5,2,2.5].forEach((m,j)=>bell(a,t+j*.04,r*m,.045,2.4));nly(a,noise(a),t,.55,'bandpass',500,5200,1.6,.14,.32,.18,.6)}
 };
+const RISE={Fireflies:1,Savanna:1,Bloom:1,Glacier:1,Rainforest:1,Storm:1,legend:1},BIGLOW={Nebula:1,Cosmos:1,Fireworks:1,Storm:1,Volcano:1};
 const NROOT={Cavern:523,Volcano:294,Desert:330,Ocean:330,Rainforest:349,Savanna:392,Glacier:440,Storm:262,Bloom:392,Aurora:392,Nebula:294,Cosmos:349,Fireworks:392,Fireflies:523,legend:392};
 // the drone that builds while you play: low, filtered, rising in pitch and brightness with your progress
 const DRF={Cavern:110,Volcano:73,Desert:98,Ocean:82,Rainforest:98,Savanna:110,Glacier:123,Storm:65,Bloom:131,Aurora:110,Nebula:87,Cosmos:98,Fireworks:110,Fireflies:131,legend:98};
@@ -2298,7 +2303,7 @@ function ghostAt(tt){
   else if(ty==='ring'){const ms=RLM.ms,i=ms.lock?ms.lock.indexOf(0):-1;if(i<0)return null;const R=[1.28,1.66,2.12][i],d=Math.max(-.9,Math.min(.9,wrapA(ms.ang[i]))),f=tt%1.8/1.8,th=Math.PI/2-d+d*eio(ph(f,.15,.75));q=[Math.cos(th)*R,Math.sin(th)*R];dn=f>.12&&f<.78?1:0;al=Math.min(ph(f,0,.12),1-ph(f,.8,.95))}
   return {q:clampQ(q),dn,al,hd};
 }
-function playFx(fc){
+function ghostFx(fc){
   if(!SHOW||SHOW.stage!=='play'||!RLM||!RLM.ms||reduce)return;
   const pn=performance.now(),ms=RLM.ms,want=!ms.down&&!RLM.auto&&pn-SHOW.pt0>700&&(!RLM.touched||pn-RLM.lastIn>3600);
   RLM.ga=Math.max(0,Math.min(1,(RLM.ga||0)+(want?.05:-.14)));
@@ -2348,7 +2353,7 @@ function playTick(dt,pn){
 }
 // the moment you finish: light rushes into the coin, the pips flash, a chord rings
 function completeFx(){
-  const pg=$('shPg');if(pg)pg.classList.add('done');
+  const pg=$('shPg');if(pg)pg.classList.add('done');if(!reduce)FXX.push({k:'fl',t0:performance.now(),du:280,a:.3,c:'#ffffff'});
   SFX.chord();hap(2);
   if(reduce||!SHOW||!SHOW.L)return;const [cx,cy]=coinCenter();implode(cx,cy,70);ripple(cx,cy,SHOW.L.D*.25,6,C4(),3,.03);glow(cx,cy,SHOW.L.D*.7,C3(),.6,.035)
 }
@@ -2392,11 +2397,11 @@ const RVRT={on:false,bg:null,fg:null,sbg:null,sfg:null,cbg:null,cfg:null,w:0,h:0
 const RTF=[1.1,.92,.78,.64];
 function rtInit(){if(RVRT.cbg)return;RVRT.sbg=new THREE.Scene();RVRT.sfg=new THREE.Scene();
   const vs='varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',geo=new THREE.PlaneGeometry(2,2),
-    U=()=>({uTx:{value:null},uDim:{value:1},uVig:{value:0},uCC:{value:new THREE.Vector2(.5,.5)},uAsp:{value:1}}),
-    pre='uniform sampler2D uTx;uniform float uDim,uVig,uAsp;uniform vec2 uCC;varying vec2 vU;float shade(){vec2 d=(vU-uCC)*vec2(uAsp,1.);return uDim*(1.-uVig*smoothstep(.04,.42,dot(d,d)));}void main(){',
+    U=()=>({uTx:{value:null},uDim:{value:1},uVig:{value:0},uCA:{value:0},uCC:{value:new THREE.Vector2(.5,.5)},uAsp:{value:1}}),
+    pre='uniform sampler2D uTx;uniform float uDim,uVig,uAsp,uCA;uniform vec2 uCC;varying vec2 vU;float shade(){vec2 d=(vU-uCC)*vec2(uAsp,1.);return uDim*(1.-uVig*smoothstep(.04,.42,dot(d,d)));}vec4 tap(){if(uCA<.0005)return texture2D(uTx,vU);vec2 o=(vU-uCC)*uCA;vec4 m=texture2D(uTx,vU);return vec4(texture2D(uTx,vU+o).r,m.g,texture2D(uTx,vU-o).b,m.a);}void main(){',
     mat=(fs,tr)=>new THREE.ShaderMaterial({uniforms:U(),vertexShader:vs,fragmentShader:pre+fs+'}',depthTest:false,depthWrite:false,transparent:tr,premultipliedAlpha:tr});
-  RVRT.cbg=new THREE.Mesh(geo,mat('gl_FragColor=vec4(texture2D(uTx,vU).rgb*shade(),1.);',false));RVRT.cbg.frustumCulled=false;RVRT.cbg.renderOrder=-10;
-  RVRT.cfg=new THREE.Mesh(geo,mat('vec4 c=texture2D(uTx,vU);c.rgb*=shade();gl_FragColor=c;',true));RVRT.cfg.frustumCulled=false;RVRT.cfg.renderOrder=10}
+  RVRT.cbg=new THREE.Mesh(geo,mat('gl_FragColor=vec4(tap().rgb*shade(),1.);',false));RVRT.cbg.frustumCulled=false;RVRT.cbg.renderOrder=-10;
+  RVRT.cfg=new THREE.Mesh(geo,mat('vec4 c=tap();c.rgb*=shade();gl_FragColor=c;',true));RVRT.cfg.frustumCulled=false;RVRT.cfg.renderOrder=10}
 function rtSize(w,h){w=Math.max(16,Math.round(w));h=Math.max(16,Math.round(h));if(RVRT.bg&&RVRT.w===w&&RVRT.h===h)return;
   [RVRT.bg,RVRT.fg].forEach(t=>{if(t)t.dispose()});const o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false};
   RVRT.bg=new THREE.WebGLRenderTarget(w,h,o);RVRT.fg=new THREE.WebGLRenderTarget(w,h,o);RVRT.cbg.material.uniforms.uTx.value=RVRT.bg.texture;RVRT.cfg.material.uniforms.uTx.value=RVRT.fg.texture;RVRT.w=w;RVRT.h=h}
@@ -2440,9 +2445,11 @@ function chainBuild(){const pts=[];let n=0;
 function direct(S0,st,k,b,el,pn,dt){
   const kf=st==='climax'?c01(el/S0.cd):0;
   // the camera: a slow push-in on the cinematic ones, a small one on every finale, and a punch-in when the coin lands
-  RLM.z=b>=0&&!RLM.post?1+.2*Math.exp(-b*4.5):st==='climax'?1+(S0.cine?.14*eio(kf):.05*kf):1;
+  const pk=st==='play'?RLM.pk||0:0;
+  RLM.z=b>=0&&!RLM.post?1+.2*Math.exp(-b*4.5):st==='climax'?1+(S0.cine?.14*eio(kf):.05*kf):1+.07*pk;
+  RLM.ca=reduce||RLM.post?0:b>=0?.045*Math.exp(-b*5):st==='climax'&&S0.cine?.008*c01((kf-.65)/.35):0;
   // focus: the edges darken as it builds, the whole scene holds its breath just before the coin lands, then opens up again
-  RLM.vig=RLM.post||reduce?0:b>=0?.5*Math.exp(-b*2.6):st==='climax'?(S0.cine?.55*eio(kf):.3*kf):0;
+  RLM.vig=RLM.post||reduce?0:b>=0?.5*Math.exp(-b*2.6):st==='climax'?(S0.cine?.55*eio(kf):.3*kf):.34*pk;
   RLM.dim=st==='climax'&&!reduce&&!S0.auto?1-(S0.cine?.62:.42)*ssj(.88,.975,kf):1;
   if(!S0.cine||st!=='climax'||reduce)return;
   // a rumble that builds through the second half
@@ -2457,6 +2464,19 @@ function direct(S0,st,k,b,el,pn,dt){
     // then every lit crystal pours its light into the coin
     if(!ch.conv&&kf>.8){ch.conv=true;const [cx,cy]=coinCenter(),t0=performance.now();ch.pts.forEach((q,j)=>{const p=qXY(q);for(let m=0;m<5;m++)parts.push({k:'i',sx:p[0]+(Math.random()-.5)*18,sy:p[1]+(Math.random()-.5)*18,tx:cx,ty:cy,x:p[0],y:p[1],t0:t0+j*22+m*30,du:520+Math.random()*160,c:m%2?C3():C4(),r:1.4+Math.random()*1.4})})}
   }
+  else if(RLM.kind==='Savanna'){
+    // a flock crosses close to the camera, dust glitters in the low sun, and the sun flares as it clears the coin
+    if(!RLM.birds&&kf>.12){RLM.birds=1;const y0=innerHeight*(.2+Math.random()*.1),n=6+Math.floor(Math.random()*3),dir=Math.random()<.5?1:-1;for(let j=0;j<n;j++){const row=Math.abs(j-n/2);FXX.push({k:'bd',x:dir>0?-40-row*26-Math.random()*20:innerWidth+40+row*26+Math.random()*20,y:y0+row*14+Math.random()*10,vx:dir*(1.6+Math.random()*.35),ph:Math.random()*6.28,s:9+Math.random()*4,t0:pn,c:RLM.PC[0]})}}
+    if(Math.random()<.35){const p=[Math.random()*innerWidth,innerHeight*(.45+Math.random()*.4)];parts.push({k:'e',x:p[0],y:p[1],vy:-(.15+Math.random()*.5),ph:Math.random()*6.28,l:1,d:.006+Math.random()*.006,c:Math.random()<.5?C3():C4(),r:.8+Math.random()*1.4,dl:0})}
+    if(!RLM.flr&&kf>.84){RLM.flr=1;const [cx,cy]=coinCenter();FXX.push({k:'lf',x:cx,y:cy,t0:pn,du:1500,c:C3(),R:SHOW.L.D/2})}
+  }
+  else if(RLM.kind==='Nebula'){
+    // stardust spirals in, lightning flickers inside the cloud, and the core swells
+    const [cx,cy]=coinCenter(),R=SHOW.L.D/2;
+    if(Math.random()<.5+kf*.4){const a=Math.random()*6.283,rr=R*(1.7+Math.random()*1.1);parts.push({k:'v',cx,cy,a,r:rr,w:.022+Math.random()*.03+kf*.03,vr:-(1.1+kf*2.4+Math.random()),s:1+Math.random()*2,l:1,d:.008+Math.random()*.006,c:Math.random()<.5?C3():C4()})}
+    if(kf>.4&&pn-(RLM.nz||0)>300+Math.random()*300){RLM.nz=pn;const a=Math.random()*6.283,r1=R*(.4+Math.random()*.7),a2=a+(Math.random()-.5)*1.6,r2=R*(.3+Math.random()*.8);parts.push({k:'bo',pts:jag(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1,cx+Math.cos(a2)*r2,cy+Math.sin(a2)*r2,7,R*.25),l:.8,d:.09,w:.4,c:hex(C4())})}
+    if(pn-(RLM.ng||0)>90){RLM.ng=pn;glow(cx,cy,R*(.5+1.3*kf),C4(),.12+.35*kf*kf,.09)}
+  }
   else if(RLM.kind==='Fireflies'){
     // a lead light draws the swarm on a swooping path, round the coin, and in
     const P=kf<.3?(()=>{const f=eio(kf/.3);return [lpj(-1.1,1.05,f),lpj(2.1,.9,f)+Math.sin(f*3.14)*.5]})():kf<.74?(()=>{const f=(kf-.3)/.44,a=.71+f*6.2832*1.15,rr=lpj(1.6,1.2,f);return [Math.cos(a)*rr,Math.sin(a)*rr]})():(()=>{const f=eio(c01((kf-.74)/.2)),a=.71+6.2832*1.15+f*2.4,rr=lpj(1.2,.1,f);return [Math.cos(a)*rr,Math.sin(a)*rr]})();
@@ -2465,6 +2485,38 @@ function direct(S0,st,k,b,el,pn,dt){
     if(!RLM.ctr){RLM.ctr={k:'tr',pts:[],c:C4(),w:5,life:650,own:true};parts.push(RLM.ctr)}if(kf<.9)RLM.ctr.pts.push([lp[0],lp[1],performance.now()]);else RLM.ctr.own=false;if(RLM.ctr.pts.length>70)RLM.ctr.pts.shift();
   }
 }
+
+
+/* ---- big moments, drawn above everything: rays and a lens flare when the coin lands, a flash when you finish,
+   birds crossing a sunrise, and the light gathering into the mystery coin while it waits ---- */
+const FXX=[];
+function boomFx(){if(!SHOW||!SHOW.L||!RLM)return;const [cx,cy]=coinCenter(),R=SHOW.L.D/2,t0=performance.now();SFX.impact(SHOW.kind);
+  if(reduce)return;FXX.push({k:'ry',x:cx,y:cy,t0,du:1700,c:C4(),n:16,a0:Math.random()*6.283,R});FXX.push({k:'lf',x:cx,y:cy,t0,du:1200,c:C3(),R});
+  // once it has settled, a glint of light runs across the coin's face
+  const t=T[SHOW.i];FXX.push({k:'gl',t0:t0+2100,du:800,sh:(t&&t.d&&t.d.shape)||'round',tok:SHOW})}
+function xfxDraw(fc){
+  if(!FXX.length)return;const pn=performance.now(),W=innerWidth,H=innerHeight;
+  for(let i=FXX.length-1;i>=0;i--){const p=FXX[i],f=(pn-p.t0)/(p.du||1e9);
+    if(p.k==='ry'){if(f>=1){FXX.splice(i,1);continue}const a=(f<.05?f/.05:1)*Math.pow(1-f,1.6)*.38,L=Math.hypot(W,H);fc.globalCompositeOperation='lighter';fc.globalAlpha=a;
+      const g=fc.createRadialGradient(p.x,p.y,p.R*.4,p.x,p.y,L*.7);g.addColorStop(0,rgbaOf(p.c,1));g.addColorStop(.35,rgbaOf(p.c,.35));g.addColorStop(1,rgbaOf(p.c,0));fc.fillStyle=g;fc.beginPath();
+      for(let j=0;j<p.n;j++){const an=p.a0+j*6.2832/p.n+f*.3,w=.045+.03*Math.sin(j*2.3+1),r0=p.R*.55;fc.moveTo(p.x+Math.cos(an)*r0,p.y+Math.sin(an)*r0);fc.lineTo(p.x+Math.cos(an-w)*L,p.y+Math.sin(an-w)*L);fc.lineTo(p.x+Math.cos(an+w)*L,p.y+Math.sin(an+w)*L);fc.closePath()}fc.fill();continue}
+    if(p.k==='lf'){if(f>=1){FXX.splice(i,1);continue}const a=(f<.06?f/.06:1)*Math.pow(1-f,1.5);fc.globalCompositeOperation='lighter';
+      fc.globalAlpha=.55*a;fc.drawImage(spr(p.c),p.x-W*.75,p.y-7,W*1.5,14);fc.globalAlpha=.85*a;fc.drawImage(spr('#ffffff'),p.x-W*.4,p.y-2.5,W*.8,5);
+      fc.globalAlpha=.3*a*a;fc.drawImage(spr('#ffffff'),p.x-p.R*1.4,p.y-p.R*1.4,p.R*2.8,p.R*2.8);
+      const dx=W/2-p.x,dy=H*.42-p.y;[[1.6,26,.18],[2.3,12,.3],[3,44,.1],[3.6,18,.2]].forEach(([t,r,al])=>{fc.globalAlpha=al*a;fc.drawImage(spr(p.c),p.x+dx*t-r,p.y+dy*t-r,r*2,r*2)});continue}
+    if(p.k==='gl'){if(pn<p.t0)continue;if(f>=1||SHOW!==p.tok||!SHOW.L){FXX.splice(i,1);continue}const [cx,cy]=coinCenter(),R=SHOW.L.D/2,s=R*2.4,o=-s*.5+f*s;
+      fc.save();fc.translate(cx,cy);shapePath(fc,p.sh,0,R*.97,1);fc.clip();const g=fc.createLinearGradient(o-R*.45,o-R*.45,o+R*.45,o+R*.45);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,'+(.5*Math.sin(f*Math.PI)).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+      fc.globalCompositeOperation='lighter';fc.globalAlpha=1;fc.fillStyle=g;fc.fillRect(-R*1.2,-R*1.2,R*2.4,R*2.4);fc.restore();continue}
+    if(p.k==='fl'){if(f>=1){FXX.splice(i,1);continue}fc.globalCompositeOperation='lighter';fc.globalAlpha=p.a*(1-f)*(1-f);fc.fillStyle=p.c;fc.fillRect(0,0,W,H);continue}
+    if(p.k==='bd'){p.x+=p.vx;p.ph+=.22;if((p.vx>0&&p.x>W+60)||(p.vx<0&&p.x<-60)||!SHOW){FXX.splice(i,1);continue}const y=p.y+Math.sin(p.ph*.21)*3,w=p.s,fl=Math.sin(p.ph)*w*.55;
+      fc.globalCompositeOperation='source-over';fc.globalAlpha=.9*Math.min(1,(pn-p.t0)/350);fc.strokeStyle=p.c;fc.lineWidth=1.8;fc.lineCap='round';fc.beginPath();fc.moveTo(p.x-w,y-fl);fc.quadraticCurveTo(p.x-w*.4,y-w*.18,p.x,y);fc.quadraticCurveTo(p.x+w*.4,y-w*.18,p.x+w,y-fl);fc.stroke();continue}
+    FXX.splice(i,1)}
+  fc.globalCompositeOperation='source-over';fc.globalAlpha=1}
+// while the mystery coin waits, light drifts in from the dark and gathers at its rim
+function preFx(){if(!SHOW||SHOW.stage!=='pre'||!SHOW.jr||!RLM||reduce||!SHOW.L)return;const pn=performance.now();if(pn-(RLM.pm||0)<110)return;RLM.pm=pn;
+  const [cx,cy]=coinCenter(),R=SHOW.L.D/2,a=Math.random()*6.283,r0=R*(2.4+Math.random()*1.2);
+  parts.push({k:'i',sx:cx+Math.cos(a)*r0,sy:cy+Math.sin(a)*r0,tx:cx+Math.cos(a)*R*.98,ty:cy+Math.sin(a)*R*.98,x:cx+Math.cos(a)*r0,y:cy+Math.sin(a)*r0,t0:pn,du:1500+Math.random()*900,c:Math.random()<.5?C3():C4(),r:.7+Math.random()*1.1})}
+function playFx(fc){xfxDraw(fc);preFx();ghostFx(fc)}
 
 function hostLayout(host,res){
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return null;
@@ -2687,7 +2739,7 @@ function boom(){
   setTexts(SHOW.i,true);
   const [cx,cy]=coinCenter(),pw=SHOW.pow;if(!reduce){sparks(cx,cy,160+Math.round(pw*120));setTimeout(()=>burst(cx,cy,140+Math.round(pw*100)),110);embers(cx,cy,50+Math.round(pw*60))}
   if(SHOW.jr&&!reduce&&RVBOOM[SHOW.kind])RVBOOM[SHOW.kind]();
-  if(SHOW.jr)shake(9,520);
+  if(SHOW.jr){shake(9,520);boomFx()}
   setTimeout(()=>{if(SHOW&&SHOW.stage==='boom')SHOW.stage='done'},1800);
   if(SHOW.mode==='unlock'&&SHOW.q&&SHOW.q.length>1&&SHOW.auto){const tok=SHOW;setTimeout(()=>{if(SHOW===tok)nextCoin()},SHOW.all.length>8?700:1250)}
 }
@@ -3059,7 +3111,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostnam
     const snap=await r.get();
     const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
     ref=r;
-    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==8){v.seen=0;v.rv=8}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
+    if(v&&v.start&&(v.updated||0)>(S.updated||0)){migrate(v);if(v.rv!==9){v.seen=0;v.rv=9}S=Object.assign(S,v);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillForm();render()}
     else if(S.updated)save();
   }catch(e){}
 })();
