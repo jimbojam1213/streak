@@ -582,6 +582,23 @@ nav{flex:1 1 auto;max-width:440px}
 .dprice:focus-within,.gtop .rin2:focus-within,.shed:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
 .it:has(input:not([type=checkbox]):focus){background:rgba(255,255,255,.04)}
 .whyc:focus-within,.gcard:has(.gtop>input:focus){border-color:rgba(255,255,255,.2)}
+
+/* v32: swipe to delete */
+.swr{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.swr .li{position:relative;z-index:1}
+.sdel{position:absolute;top:5px;bottom:5px;right:0;width:0;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:16px;background:linear-gradient(180deg,#ff5a4f,#e2352a);color:#fff;font:650 12px var(--sans);white-space:nowrap}
+.sdel svg{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swr.snap .li{transition:transform .28s cubic-bezier(.2,.85,.25,1)}
+.swr.snap .sdel{transition:width .28s cubic-bezier(.2,.85,.25,1)}
+.tl .li::before{display:none}
+.tl .swr::before{content:"";position:absolute;left:14.5px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.13)}
+.tl .tlm+.swr::before{top:24px}
+.tl .swr:last-child::before,.tl .swr:has(+.tlm)::before,.tl .swr:has(+.swhint)::before{bottom:calc(100% - 24px)}
+.tl .tlm+.swr:has(+.tlm)::before,.tl .tlm+.swr:last-child::before,.tl .tlm+.swr:has(+.swhint)::before{display:none}
+.swhint{margin:14px 0 2px;text-align:center;font-size:12px;color:var(--faint)}
+.cfic{width:56px;height:56px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,69,58,.3),rgba(255,69,58,.06) 70%);box-shadow:0 0 32px -8px rgba(255,69,58,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.cfic svg{width:27px;height:27px;fill:none;stroke:#ff8a80;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go.danger{background:linear-gradient(180deg,#ff5a4f,#e2352a);color:#fff;box-shadow:0 12px 26px -12px rgba(255,69,58,.75)}
 </style>
 </head>
 <body>
@@ -757,6 +774,14 @@ nav{flex:1 1 auto;max-width:440px}
   <p id="mcP"></p>
   <div class="acts mcacts"><button class="go" id="mcOk">Stayed in control</button><button class="ghostbtn lostbtn" id="mcLost">I lost control</button></div>
   <button class="mclater" id="mcLater">Ask me later</button>
+</div></div>
+
+<div class="modal" id="cfm"><div class="card" role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <div class="cfic" id="cfIc" aria-hidden="true"></div>
+  <h2 id="cfT"></h2>
+  <p id="cfP"></p>
+  <div class="acts mcacts" id="cfActs"></div>
+  <button class="mclater" id="cfNo">Cancel</button>
 </div></div>
 
 <div class="modal" id="bk"><div class="card" role="dialog" aria-modal="true" aria-labelledby="bkT">
@@ -2950,7 +2975,7 @@ $('show').addEventListener('click',e=>{if(SHOW&&SHOW.jr&&SHOW.stage==='pre'&&!e.
 function checkUnlock(e){
   if(S.seen==null){S.seen=earnedAt(Math.max(0,Math.min(Date.now(),SEEN_BASE)-S.start));save()}
   if(e<S.seen){S.seen=e;save();return}
-  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')&&!$('drink').classList.contains('on')&&!$('bk').classList.contains('on')&&!$('buy').classList.contains('on')&&!$('mchk').classList.contains('on')){
+  if(e>S.seen&&!SHOW&&!$('crave').classList.contains('on')&&!$('slip').classList.contains('on')&&!$('drink').classList.contains('on')&&!$('bk').classList.contains('on')&&!$('buy').classList.contains('on')&&!$('mchk').classList.contains('on')&&!$('cfm').classList.contains('on')){
     const q=[];for(let k=S.seen+1;k<=e;k++)q.push(k);
     if(q.length>30){S.seen=e-30;save();q.splice(0,q.length-30)}
     openShow(q[0],'unlock',0,q)}
@@ -3079,7 +3104,7 @@ function go(t){
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('ind').style.transform='translateX('+TABS.indexOf(t)*100+'%)';
-  todayOn=t==='today';if(t==='coins'){RSEL=null;renderGrid();countUp()}if(t==='settings')requestAnimationFrame(whyGrow);
+  if(typeof swOpen!=='undefined'&&swOpen)swClose(swOpen);todayOn=t==='today';if(t==='coins'){RSEL=null;renderGrid();countUp()}if(t==='settings')requestAnimationFrame(whyGrow);
   try{localStorage.setItem(KEY+'-tab',t)}catch(e){}
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
@@ -3140,11 +3165,13 @@ function renderHist(){
   const urgeLi=u=>{const lv=Math.max(0,Math.min(5,+u.lvl||0));return '<div class="li"><span class="ic" style="--tc:'+(u.beat?'#30d158':'#ff9f0a')+'">'+(u.beat?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 4 1-2 1-5 1-7z"/></svg>')+'</span><div class="tx"><b>'+(u.beat?'Beat a craving':'Craving logged')+(lv?'<span class="lv">'+[1,2,3,4,5].map(n=>'<i class="'+(n<=lv?'f':'')+'"></i>').join('')+'</span>':'')+'</b><em>'+esc(u.note||(lv?'Strength '+lv+' of 5':'No note'))+'</em></div><small>'+esc(tlDay(u.t))+'<br>'+esc(hm(u.t))+'</small></div>'};
   const best=Math.max(elNow(),1,...S.streaks.map(s=>s.end-s.start));
   const streakLi=s=>{const len=s.end-s.start;return '<div class="li"><span class="ic" style="--tc:#5e5ce6"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-4M20 19V5"/></svg></span><div class="tx"><b>'+esc(dur(len))+(len>=best?'<span class="stp lg">Longest</span>':'')+'</b><em>'+esc(fmtDate(s.start))+' to '+esc(fmtDate(s.end))+'</em><span class="sbar"><i style="width:'+Math.max(3,len/best*100).toFixed(1)+'%"></i></span></div></div>'};
+  const restartLi=s=>'<div class="li"><span class="ic" style="--tc:#ff453a"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span><div class="tx"><b>'+(S.chk&&S.chk[dday(s.end)]==='lost'?'Lost control':'Restarted')+'</b><em>'+esc('Ended a '+dur(s.end-s.start)+' streak.')+'</em></div><small>'+esc(tlDay(s.end))+'<br>'+esc(hm(s.end))+'</small></div>';
   const rows=hTab==='urges'
-    ?S.urges.map(u=>({t:u.t,s:u.t,h:urgeLi(u)})).concat(histNights().map(g=>({t:g.t-6*36e5,s:g.t,h:nightLi(g)}))).sort((a,b)=>b.s-a.s).slice(0,80)
-    :S.streaks.slice().reverse().map(s=>({t:s.end,h:streakLi(s)}));
-  const yr=new Date().getFullYear();let out='',cur=-1;
-  rows.forEach(r=>{const d=new Date(r.t),k=d.getFullYear()*12+d.getMonth();if(k!==cur){cur=k;out+='<p class="tlm">'+esc(d.toLocaleDateString('en-ZA',d.getFullYear()===yr?{month:'long'}:{month:'long',year:'numeric'}))+'</p>'}out+=r.h});
+    ?S.urges.map(u=>({t:u.t,s:u.t,k:'u',id:u.t,h:urgeLi(u)})).concat(histNights().map(g=>({t:g.t-6*36e5,s:g.t,k:'n',id:g.k,h:nightLi(g)})),S.streaks.map(s=>({t:s.end,s:s.end+1,k:'r',id:s.end,h:restartLi(s)}))).sort((a,b)=>b.s-a.s).slice(0,80)
+    :S.streaks.slice().sort((a,b)=>b.end-a.end).map(s=>({t:s.end,k:'r',id:s.end,h:streakLi(s)}));
+  const yr=new Date().getFullYear();let out='',cur=-1;swOpen=null;
+  rows.forEach(r=>{const d=new Date(r.t),k=d.getFullYear()*12+d.getMonth();if(k!==cur){cur=k;out+='<p class="tlm">'+esc(d.toLocaleDateString('en-ZA',d.getFullYear()===yr?{month:'long'}:{month:'long',year:'numeric'}))+'</p>'}out+='<div class="swr" data-k="'+r.k+'" data-id="'+esc(String(r.id))+'">'+r.h+'<button class="sdel" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/><path d="M10 11v6M14 11v6"/></svg><span>Delete</span></button></div>'});
+  if(rows.length)out+='<p class="swhint">Swipe left on an entry to delete it.</p>';
   $('hist').innerHTML=rows.length?out:'<div class="li empty">'+(hTab==='urges'?'Nothing logged yet. Nights you drink show up here. Use the Tonight buttons on Today to log them.':'No past streaks. Keep it that way.')+'</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hTab=b.dataset.h;$('seg').classList.toggle('r',hTab==='streaks');$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHist()});
@@ -3299,7 +3326,7 @@ function mcFind(){tnFix();const tk=dday(Date.now()),by={};inStreak().forEach(x=>
   let best=null;Object.keys(by).forEach(k=>{const t=Math.max(...by[k]);if(!best||t>best.t)best={k,t,n:by[k].length}});
   if(best&&Date.now()-best.t>4*DAY){Object.keys(by).forEach(k=>S.chk[k]='old');save();return null}
   return best}
-function mcCheck(){if(mcAsked||SHOW||document.hidden||earnedAt(elNow())>S.seen)return;if(['slip','drink','buy','bk','crave','mchk'].some(id=>{const e=$(id);return e&&e.classList.contains('on')}))return;
+function mcCheck(){if(mcAsked||SHOW||document.hidden||earnedAt(elNow())>S.seen)return;if(['slip','drink','buy','bk','crave','mchk','cfm'].some(id=>{const e=$(id);return e&&e.classList.contains('on')}))return;
   const b=mcFind();if(!b)return;mcAsked=true;mcK=b;const tp=tipOn(b.k);
   const wd=dday(Date.now()-DAY)===b.k?'last night':new Date(b.t-6*36e5).toLocaleDateString('en-ZA',{weekday:'long'})+' night';
   $('mcT').textContent='How did '+wd+' end?';
@@ -3358,6 +3385,55 @@ function stTick(el,d,e,mv){
   else gt="Add what it costs and the money you don't spend on drinks fills it up.";
   const sg=$('sgBar');if(sg.style.width!==gw)sg.style.width=gw;if($('sgTx').textContent!==gt)$('sgTx').textContent=gt;
 }
+
+/* ---------- v32: swipe left in History to delete ---------- */
+const TRASHI='<svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>',RESTARTI='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
+// a restart joins the stretch before it to the one after it; if that is your current streak, your days go back
+function undoRestart(end){
+  const i=S.streaks.findIndex(s=>s.end===end);if(i<0)return false;const s=S.streaks[i];
+  let nx=-1,b=Infinity;S.streaks.forEach((x,j)=>{if(j!==i&&x.start>=s.end-6e4&&x.start<b){b=x.start;nx=j}});
+  if(nx>=0)S.streaks[nx].start=s.start;
+  else{S.seen=Math.max(+S.seen||0,earnedAt(s.end-s.start));S.start=Math.min(S.start,s.start)}
+  S.streaks.splice(i,1);const k=dday(s.end);if(S.chk&&S.chk[k]==='lost')delete S.chk[k];
+  return true}
+function deleteNight(k){tnFix();S.log=S.log.filter(x=>dday(x.t)!==k);S.buy=S.buy.filter(x=>dday(x.t)!==k);S.tip=S.tip.filter(x=>dday(x.t)!==k);delete S.chk[k];
+  S.streaks.filter(s=>dday(s.end)===k).map(s=>s.end).forEach(undoRestart)}
+function histDone(msg){save();fillForm();lastE=null;render();toast(msg)}
+var cfAct=[];
+function askConfirm(o){$('cfIc').innerHTML=o.ic||TRASHI;$('cfT').textContent=o.t;$('cfP').textContent=o.p;cfAct=o.acts;
+  $('cfActs').innerHTML=o.acts.map((a,i)=>'<button class="'+a.c+'" data-i="'+i+'">'+esc(a.l)+'</button>').join('');$('cfm').classList.add('on')}
+function cfClose(){$('cfm').classList.remove('on');cfAct=[]}
+$('cfActs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=cfAct[+b.dataset.i];cfClose();if(a)a.f()});
+$('cfNo').addEventListener('click',cfClose);
+$('cfm').addEventListener('click',e=>{if(e.target===$('cfm'))cfClose()});
+function histDel(k,id){
+  if(k==='u'){const t=+id;askConfirm({t:'Delete this craving?',p:'It comes off your history and your cravings beaten count.',acts:[{l:'Delete craving',c:'go danger',f:()=>{S.urges=S.urges.filter(u=>u.t!==t);histDone('Craving deleted')}}]});return}
+  if(k==='r'){const end=+id,s=S.streaks.find(x=>x.end===end);if(!s)return;const cur=!S.streaks.some(x=>x!==s&&x.start>=s.end-6e4);
+    askConfirm({ic:RESTARTI,t:'Delete this restart?',p:cur?'Your days in control go back to counting from '+fmtDate(s.start)+', like it never happened.':'This streak joins up with the one after it, like the restart never happened.',
+      acts:[{l:'Delete restart',c:'go danger',f:()=>{undoRestart(end);histDone(cur?'Restart deleted. Your days are back.':'Restart deleted')}}]});return}
+  if(k==='n'){const key=String(id),rs=S.streaks.filter(s=>dday(s.end)===key);
+    const acts=[{l:'Delete the night',c:'go danger',f:()=>{deleteNight(key);histDone(rs.length?'Night and restart deleted':'Night deleted')}}];
+    if(rs.length)acts.push({l:'Delete only the restart',c:'ghostbtn',f:()=>{rs.forEach(s=>undoRestart(s.end));histDone('Restart deleted. Your days are back.')}});
+    askConfirm({t:'Delete this night?',p:'Its drinks, what you bought and your stop time come off your history and money spent.'+(rs.length?' The restart that night goes too, so your days in control carry on.':''),acts})}
+}
+// swipe: drag left to show Delete, drag far to go straight to the confirm, tap anywhere else to close
+var swOpen=null;const SWW=96;
+function swSet(r,dx,anim){const li=r.querySelector('.li'),d=r.querySelector('.sdel');r.classList.toggle('snap',!!anim);li.style.transform=dx?'translateX('+(-dx)+'px)':'';d.style.width=dx+'px';r.classList.toggle('open',dx>0)}
+function swClose(r){if(r&&r.isConnected)swSet(r,0,true);if(swOpen===r)swOpen=null}
+(()=>{const list=$('hist');let r=null,x0=0,y0=0,base=0,dx=0,mode=0,pid=null,far=false,swiped=false;
+  list.addEventListener('pointerdown',e=>{swiped=false;if(e.target.closest('.sdel'))return;const row=e.target.closest('.swr');if(swOpen&&swOpen!==row)swClose(swOpen);if(!row)return;
+    r=row;x0=e.clientX;y0=e.clientY;base=row.classList.contains('open')?SWW:0;dx=base;mode=0;pid=e.pointerId;far=false});
+  list.addEventListener('pointermove',e=>{if(!r||e.pointerId!==pid)return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(!mode){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.2){mode=1;try{r.setPointerCapture(pid)}catch(_){}}else if(Math.abs(my)>8){mode=2;r=null;return}else return}
+    const W=r.offsetWidth;dx=Math.min(W*.92,Math.max(0,base-mx));swSet(r,dx,false);const f=dx>W*.55;if(f!==far){far=f;buzz()}});
+  list.addEventListener('pointerup',e=>{if(!r||e.pointerId!==pid)return;const row=r;r=null;if(mode!==1)return;swiped=true;
+    if(dx>row.offsetWidth*.55){swSet(row,0,true);swOpen=null;histDel(row.dataset.k,row.dataset.id)}
+    else if(dx>SWW*.5){swSet(row,SWW,true);swOpen=row}else swClose(row)});
+  list.addEventListener('pointercancel',e=>{if(!r||e.pointerId!==pid)return;const row=r;r=null;if(mode===1)swClose(row)});
+  list.addEventListener('click',e=>{if(swiped){swiped=false;return}const d=e.target.closest('.sdel');if(d){const row=d.closest('.swr');swClose(row);histDel(row.dataset.k,row.dataset.id);return}
+    const row=e.target.closest('.swr');if(row&&row.classList.contains('open')){swClose(row)}});
+  document.addEventListener('pointerdown',e=>{if(swOpen&&!swOpen.contains(e.target))swClose(swOpen)},true);
+})();
 const BKP='DIC1:';
 $('bkCopy').addEventListener('click',()=>{const code=BKP+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   const show=()=>{$('bkPaste').hidden=true;$('bkT').textContent='Your backup';$('bkP').textContent='Copy all of this and keep it in Notes.';$('bkTx').value=code;$('bkYes').hidden=true;$('bkNo').textContent='Done';$('bk').classList.add('on');setTimeout(()=>{$('bkTx').focus();$('bkTx').select()},60)};
