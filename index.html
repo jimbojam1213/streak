@@ -755,6 +755,11 @@ html.camon .toast{top:calc(72px + env(safe-area-inset-top))}
 .pvsave{padding:0 16px 0 13px}
 .pvstage video{max-width:100%;max-height:100%;border-radius:8px;pointer-events:none;background:#000;will-change:transform}
 .pvstage video[hidden],.pvstage img[hidden]{display:none}
+
+/* v35: photo | video tally on the camera */
+.camt span{display:inline-block;margin-top:5px;padding:3px 12px;border-radius:999px;background:rgba(12,14,18,.55);border:1px solid rgba(255,255,255,.18);font:800 13px/1.25 var(--round);letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:1;text-shadow:none;overflow:visible}
+.camt span.bump{animation:camcnt .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes camcnt{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -3740,8 +3745,7 @@ function camOpen(why){if(CAM.on)return;CAM.on=true;todayOn=false;$('cam').classL
   const hn=$('camHint');hn.classList.remove('off');clearTimeout(CAM.hto);CAM.hto=setTimeout(()=>hn.classList.add('off'),5000)}
 function camClose(){if(!CAM.on)return;if(CAM.rec)recStop();CAM.on=false;camStop();$('cam').classList.remove('on');document.documentElement.classList.remove('camon');todayOn=$('p-today').classList.contains('on');render()}
 function camUpd(){const k=dday(Date.now()),it=PH.filter(p=>p.day===k),nv=it.filter(p=>p.k==='v').length,np=it.length-nv,n=S.log.filter(x=>dday(x.t)===k).length,L=+S.limit||0,bits=[];
-  if(np)bits.push(np+(np===1?' photo':' photos'));if(nv)bits.push(nv+(nv===1?' video':' videos'));bits.push(n+(n===1?' drink':' drinks'));
-  const sub=bits.join(', ');if($('camSub').textContent!==sub)$('camSub').textContent=sub;
+  const sub=np+'P | '+nv+'V',cs=$('camSub');if(cs.textContent!==sub){const was=cs.textContent;cs.textContent=sub;cs.setAttribute('aria-label',np+(np===1?' photo, ':' photos, ')+nv+(nv===1?' video':' videos')+' tonight');if(was){cs.classList.remove('bump');void cs.offsetWidth;cs.classList.add('bump')}}
   const last=it[it.length-1],tb=$('camThumb'),im=tb.querySelector('img');tb.classList.toggle('none',!last);if(last){const u=thumbURL(last);if(im.getAttribute('src')!==u)im.src=u}else im.removeAttribute('src');
   const c=$('camDrinkC'),ct=n?(L?n+'/'+L:String(n)):'';if(c.textContent!==ct)c.textContent=ct;c.classList.toggle('full',!!L&&n>=L);
   $('camUndo').hidden=!(undoT&&Date.now()<undoTm&&undoK==='drink')}
